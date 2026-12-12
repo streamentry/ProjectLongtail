@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "title": "CMT1A selected-trial audit: ascorbic acid",
+  "disease": {
+    "id": "CMT1A",
+    "name": "Charcot-Marie-Tooth disease type 1A"
+  },
+  "updated_at": "2026-12-12",
+  "is_fixture": false,
+  "candidates": [
+    {
+      "id": "ascorbic-acid",
+      "name": "Ascorbic acid",
+      "approval": {
+        "status": "unverified"
+      },
+      "evidence": [
+        {
+          "study_id": "PMID:19818690",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/19818690/",
+          "title": "Micallef et al., 2009: adult CMT1A randomized trial",
+          "accessed_at": "2026-12-12",
+          "model": "human_interventional",
+          "direction": "contradicts",
+          "review_status": "pending",
+          "reviewer": "AI-assisted extraction; independent domain review pending",
+          "mechanism": "The primary CMT neuropathy score changes at 12 months did not differ significantly between study groups (reported p=0.14).",
+          "target_id": "PMP22",
+          "limitations": "Selected adult trial; non-significance is not equivalence. Direction contradicts the tested benefit hypothesis, not proof of harm. Target records the disease context, not a proven molecular action."
+        },
+        {
+          "study_id": "PMID:21393063",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/21393063/",
+          "title": "Pareyson et al., 2011: CMT-TRIAAL and CMT-TRAUK",
+          "accessed_at": "2026-12-12",
+          "model": "human_interventional",
+          "direction": "contradicts",
+          "review_status": "pending",
+          "reviewer": "AI-assisted extraction; independent domain review pending",
+          "mechanism": "At 24 months the between-group difference in CMT neuropathy score change was 0.0 points (95% CI -0.6 to 0.7; reported p=0.93).",
+          "target_id": "PMP22",
+          "limitations": "277 randomized, 271 eligible for analysis; selected adult trial only. No claim about other populations, endpoints, or all treatments. Target records disease context, not causal validation."
+        }
+      ]
+    }
+  ]
+}

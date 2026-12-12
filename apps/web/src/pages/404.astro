@@ -1,0 +1,5 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { path } from '../utils/site';
+---
+<BaseLayout title="Page not found" description="This page could not be found. Browse Project Longtail's open research, tools, and methods." noindex canonicalPath={path('/404.html')}><section class="container error-page"><p class="eyebrow">404 / A loose end</p><h1>This trail stops here.</h1><p class="lede">The page may have moved, or the link may be incomplete. You can find all published records in the open work library.</p><a class="button" href={path('/library/')}>Back to the workbench <span aria-hidden="true"><svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a></section></BaseLayout>

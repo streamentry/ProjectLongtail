@@ -1,0 +1,66 @@
+{
+  "complete": true,
+  "errors": [],
+  "excluded_directory_names": [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "build",
+    "dist",
+    "node_modules",
+    "venv"
+  ],
+  "findings": [
+    {
+      "call": "eval",
+      "column": 12,
+      "fingerprint": "b458d2d01b93bda454829f58101adee03dd13e8739ab8e5e0a493fe5bedb1d37",
+      "level": "warning",
+      "line": 13,
+      "message": "Dynamic eval/exec may execute untrusted input. Trace the input and replace with data parsing or explicit dispatch.",
+      "path": "unsafe_patterns.py",
+      "rule_id": "LT-PY-001",
+      "status": "needs_manual_triage"
+    },
+    {
+      "call": "subprocess.run",
+      "column": 12,
+      "fingerprint": "e2aeadc2187e58bd9c598446af8d3285dec66d09b246eeab93d244e8aedc6e0b",
+      "level": "warning",
+      "line": 18,
+      "message": "A subprocess uses shell=True. Trace the command; prefer an argument list with shell=False when possible.",
+      "path": "unsafe_patterns.py",
+      "rule_id": "LT-PY-002",
+      "status": "needs_manual_triage"
+    }
+  ],
+  "ignored_files": [],
+  "limitations": [
+    "Pattern matches are not proof of exploitable vulnerabilities or assigned severity.",
+    "No code is imported or executed. There is no data-flow, control-flow, scope-aware alias, dynamic dispatch, or dependency analysis.",
+    "Shadowed imports and functions can cause false positives; indirect calls, kwargs, session methods, and dynamic aliases can evade rules.",
+    "Only Python files are scanned. Common build, dependency, and virtualenv directories are excluded; symlinks and files over 1 MB are skipped.",
+    "No findings does not establish security. Establish reachability, trust boundaries, and a minimal authorized reproducer before disclosure."
+  ],
+  "scanned_files": [
+    {
+      "path": "path_guard.py",
+      "sha256": "1f009604a4055a90ed059fcaf24f75d69794e32ed3e12bc77c29b6e81508465e"
+    },
+    {
+      "path": "unsafe_patterns.py",
+      "sha256": "a2d2f68a24a594c42434c333377f0f061516f70fb3bf6f0788cb31f29d60ef5a"
+    }
+  ],
+  "schema_version": 1,
+  "status": "triage_only",
+  "summary": {
+    "errors": 0,
+    "findings": 2,
+    "ignored": 0,
+    "scanned": 2
+  },
+  "tool": "Longtail Upstream AST triage",
+  "truncated": false,
+  "version": "1.0.0"
+}

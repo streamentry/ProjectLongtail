@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21483d">
+  <meta name="description" content="PocketField is a free, offline-first field notebook and supply checklist in English and Vietnamese. Your entries stay in your browser.">
+  <title>PocketField — notes that travel with you</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to fieldbook</a>
+  <header class="site-header">
+    <a class="brand" href="./"><img src="./icon.svg" width="38" height="38" alt=""><span>PocketField<small data-i18n="brandNote">A Project Longtail field tool</small></span></a>
+    <nav aria-label="Tool navigation">
+      <a class="parent-link" href="../" data-i18n="back">Project Longtail</a>
+      <label class="language-label"><span class="sr-only" data-i18n="language">Language</span><select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select></label>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="page-heading">
+      <div><p class="eyebrow" data-i18n="eyebrow">SMALL TOOLS. REAL-WORLD WORK.</p><h1 id="page-heading" data-i18n="heading">Keep the work moving.</h1><p class="intro" data-i18n="intro">Field notes and supply lists, ready wherever the day takes you.</p></div>
+      <aside class="privacy-card"><span class="local-badge"><span aria-hidden="true">◈</span> <span data-i18n="localBadge">Local by design</span></span><p data-i18n="privacy">Your entries stay in this browser. No account, analytics, or cloud sync. Export a backup before changing devices or clearing browser data.</p></aside>
+    </section>
+    <div class="status-strip" aria-live="polite"><span id="offline-status">Preparing offline access…</span><span id="network-status">Connected</span><span id="storage-status">Saved on this device</span></div>
+    <noscript><p class="error-banner">PocketField needs JavaScript to save and search entries. The tool runs entirely in your browser.</p></noscript>
+    <section id="storage-warning" class="error-banner" hidden aria-live="assertive"><p id="storage-warning-text"></p><div class="button-row"><button id="recover" class="button small secondary" type="button" hidden data-i18n="recover">Download saved data</button><button id="reset-storage" class="button small secondary" type="button" hidden data-i18n="resetStorage">Reset local storage</button><button id="reload" class="button small secondary" type="button" hidden data-i18n="reload">Reload latest entries</button></div></section>
+    <section class="stats" aria-label="Fieldbook summary"><div><strong id="total-count">0</strong><span data-i18n="entries">Entries</span></div><div><strong id="note-count">0</strong><span data-i18n="notes">Notes</span></div><div><strong id="supply-count">0</strong><span data-i18n="supplies">Supplies</span></div><div><strong id="open-count">0</strong><span data-i18n="outstanding">Still to collect</span></div></section>
+    <div class="workspace">
+      <section class="composer" aria-labelledby="form-heading">
+        <div class="section-top"><span class="section-number" aria-hidden="true">01</span><h2 id="form-heading" data-i18n="newEntry">Add an entry</h2></div>
+        <form id="entry-form">
+          <fieldset class="type-picker"><legend data-i18n="entryType">What are you recording?</legend><label><input type="radio" name="kind" value="note" checked><span data-i18n="note">Field note</span></label><label><input type="radio" name="kind" value="supply"><span data-i18n="supply">Supply item</span></label></fieldset>
+          <label class="field"><span data-i18n="title">Title</span><input id="entry-title" name="title" type="text" required maxlength="120" autocomplete="off" data-placeholder="titlePlaceholder" placeholder="e.g. Water station near the north gate"></label>
+          <label class="field"><span><span data-i18n="details">Details</span> <small data-i18n="optional">optional</small></span><textarea id="entry-details" name="body" rows="4" maxlength="3000" data-placeholder="detailsPlaceholder" placeholder="Add useful context for your future self…"></textarea></label>
+          <div id="supply-fields" class="quantity-row" hidden><label class="field"><span data-i18n="quantity">Quantity</span><input id="entry-quantity" name="quantity" type="number" min="0" max="999999" step="1" value="1" inputmode="numeric"></label><label class="field"><span data-i18n="unit">Unit</span><input id="entry-unit" name="unit" type="text" maxlength="30" data-placeholder="unitPlaceholder" placeholder="e.g. bottles, kits"></label></div>
+          <div class="button-row"><button id="save-entry" class="button primary" type="submit"><span aria-hidden="true">＋</span> <span id="save-label" data-i18n="save">Save entry</span></button><button id="cancel-edit" class="button secondary" type="button" hidden data-i18n="cancel">Cancel</button></div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+        <div class="backup-tools"><h3 data-i18n="backupTip">JSON restores your fieldbook; CSV opens in a spreadsheet.</h3><div class="backup-grid"><button id="export-json" type="button" class="button secondary small" data-i18n="exportJSON">Back up JSON</button><button id="export-csv" type="button" class="button secondary small" data-i18n="exportCSV">Export CSV</button><button id="import-json" type="button" class="button secondary small" data-i18n="importJSON">Import backup</button></div><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+      </section>
+      <section class="fieldbook" aria-labelledby="fieldbook-heading">
+        <div class="section-top"><span class="section-number" aria-hidden="true">02</span><h2 id="fieldbook-heading" data-i18n="collection">Your fieldbook</h2><span id="visible-count" class="visible-count" aria-live="polite"></span></div>
+        <div class="search-row"><label class="search-field"><span class="sr-only" data-i18n="search">Search entries</span><span aria-hidden="true" class="search-icon">⌕</span><input id="search" type="search" autocomplete="off" data-placeholder="searchPlaceholder" placeholder="Find a note or supply…"></label><label class="filter-field"><span class="sr-only" data-i18n="filter">Filter entries</span><select id="filter"><option value="all" data-i18n="all">Everything</option><option value="note" data-i18n="notes">Notes</option><option value="supply" data-i18n="supplies">Supplies</option><option value="open" data-i18n="open">To collect</option></select></label></div>
+        <div id="empty-state" class="empty-state"><div class="empty-drawing" aria-hidden="true"><span></span><span></span><span></span><i>＋</i></div><h3 id="empty-heading" data-i18n="emptyTitle">A fresh page for the field.</h3><p id="empty-description" data-i18n="emptyDescription">Record an observation or list something you need. Start with the form beside this space.</p><button id="reset-filters" class="button secondary small" type="button" hidden data-i18n="clearSearch">Reset filters</button></div>
+        <div id="entry-list" class="entry-list"></div>
+      </section>
+    </div>
+    <aside class="install-note"><span aria-hidden="true">↗</span><p data-i18n="installHint">To keep it close: use your browser’s “Install app” or “Add to Home Screen”. Open it once online and wait for “Ready to use offline”.</p></aside>
+    <p class="limits" data-i18n="limits">Up to 1,000 entries per fieldbook. This browser’s storage is not encrypted by PocketField; avoid sensitive personal information on shared devices.</p>
+  </main>
+  <footer><div><strong data-i18n="footer">Built for the last mile.</strong><span data-i18n="footerDetail">A small, open-source tool from Project Longtail.</span></div><a href="https://github.com/streamentry/ProjectLongtail/tree/main/tracks/02-pocketfield" rel="noopener noreferrer" data-i18n="source">View source</a></footer>
+  <div id="notice" class="notice" role="status" hidden><span id="notice-text"></span><button id="undo" class="notice-action" type="button" hidden data-i18n="undo">Undo</button><button id="dismiss-notice" class="notice-close" type="button" aria-label="Dismiss message">×</button></div>
+  <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description"><form method="dialog"><p class="eyebrow">POCKETFIELD</p><h2 id="dialog-title"></h2><p id="dialog-description"></p><p id="dialog-context" class="dialog-context"></p><div class="button-row"><button id="dialog-cancel" class="button secondary" value="cancel" data-i18n="cancel">Cancel</button><button id="dialog-confirm" class="button primary" value="confirm"></button></div></form></dialog>
+</body>
+</html>

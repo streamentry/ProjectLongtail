@@ -1,0 +1,30 @@
+---
+import { absolute, path, siteName, siteDescription } from '../../utils/site';
+interface Props { title?: string; description?: string; image?: string; article?: boolean; noindex?: boolean; canonicalPath?: string }
+const { title, description = siteDescription, image = '/og/default.png', article = false, noindex = false, canonicalPath } = Astro.props;
+const fullTitle = title ? `${title} — ${siteName}` : `${siteName} — Useful work for overlooked problems`;
+const canonical = new URL(canonicalPath || Astro.url.pathname, import.meta.env.SITE).href;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#173b32" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href={path('/favicon.svg')} />
+<link rel="sitemap" href={path('/sitemap-index.xml')} />
+<link rel="alternate" type="application/json" href={path('/api/index.json')} title="Project Longtail catalog" />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:type" content={article ? 'article' : 'website'} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={absolute(image)} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title || 'Project Longtail: useful work for overlooked problems'} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={absolute(image)} />

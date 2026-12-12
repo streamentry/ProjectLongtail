@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "title": "Synthetic evidence-review demonstration — no real compounds or findings",
+  "disease": {"id": "DEMO:condition", "name": "Fictional demonstration condition"},
+  "updated_at": "2026-12-12",
+  "is_fixture": true,
+  "candidates": [
+    {
+      "id": "DEMO:alpha",
+      "name": "Fictional compound Alpha",
+      "approval": {"status": "unverified"},
+      "evidence": [
+        {
+          "study_id": "DEMO:animal-1",
+          "source_url": "https://example.org/longtail/synthetic/animal-1",
+          "title": "Fictional animal endpoint for test coverage",
+          "accessed_at": "2026-12-12",
+          "model": "animal",
+          "direction": "supports",
+          "review_status": "reviewed",
+          "reviewer": "Synthetic fixture author",
+          "mechanism": "Invented modulation of a fictional pathway; verifies graph generation only.",
+          "target_id": "DEMO:pathway-a",
+          "limitations": "Entire record is synthetic. It is not scientific evidence."
+        },
+        {
+          "study_id": "DEMO:human-1",
+          "source_url": "https://example.org/longtail/synthetic/human-1",
+          "title": "Fictional contradictory human endpoint for test coverage",
+          "accessed_at": "2026-12-12",
+          "model": "human_interventional",
+          "direction": "contradicts",
+          "review_status": "reviewed",
+          "reviewer": "Synthetic fixture author",
+          "mechanism": "An invented human endpoint contradicts the fictional hypothesis.",
+          "target_id": "DEMO:endpoint-a",
+          "limitations": "Entire record is synthetic. The negative score is a software fixture."
+        }
+      ]
+    },
+    {
+      "id": "DEMO:beta",
+      "name": "Fictional compound Beta",
+      "approval": {"status": "unverified"},
+      "evidence": [
+        {
+          "study_id": "DEMO:cell-1",
+          "source_url": "https://example.org/longtail/synthetic/cell-1",
+          "title": "Fictional cell assay for test coverage",
+          "accessed_at": "2026-12-12",
+          "model": "cell",
+          "direction": "supports",
+          "review_status": "reviewed",
+          "reviewer": "Synthetic fixture author",
+          "mechanism": "Invented cell response; verifies positive contributions only.",
+          "target_id": "DEMO:pathway-a",
+          "limitations": "Entire record is synthetic. No implication for a real person."
+        },
+        {
+          "study_id": "DEMO:pending-1",
+          "source_url": "https://example.org/longtail/synthetic/pending-1",
+          "title": "Fictional unreviewed record which must not affect ranking",
+          "accessed_at": "2026-12-12",
+          "model": "human_interventional",
+          "direction": "supports",
+          "review_status": "pending",
+          "reviewer": "",
+          "mechanism": "Pending records are retained but do not contribute to the score.",
+          "target_id": "DEMO:endpoint-a",
+          "limitations": "Entire record is synthetic and deliberately unreviewed."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryCard from '../components/ui/EntryCard.astro';
+import { entries } from '../utils/content';
+const work = await entries();
+---
+<BaseLayout title="Open work library" description="Explore Project Longtail research records, offline tools, and reproducible security methods. Filter by track and find sources, code, and clear limitations.">
+  <section class="page-hero"><div class="container"><p class="eyebrow">An inspectable body of work</p><h1>The open workbench.</h1><p class="lede">Research to question. Tools to use. Methods to reproduce.<br />Every record comes with its evidence status.</p></div></section>
+  <section class="container section-space" aria-label="Published work"><div class="search-controls" hidden id="search-controls"><label>Search titles, topics, and descriptions<input id="library-search" type="search" placeholder="Try offline, evidence, or security" autocomplete="off" /></label><label>Track<select id="library-track"><option value="all">All tracks</option><option value="dossiers">Offlabel</option><option value="tools">PocketField</option><option value="advisories">Upstream</option></select></label></div><p class="result-status" id="result-status" role="status">{work.length} published records</p><div class="entry-grid" id="library-results">{work.map((entry) => <div class="library-entry" data-track={entry.collection} data-search={`${entry.data.title} ${entry.data.description} ${entry.data.tags.join(' ')}`.toLowerCase()}><EntryCard entry={entry} /></div>)}</div><p id="no-results" class="empty-state" hidden>No matching records. Try a broader search or choose all tracks.</p><noscript><p class="work-caption">All published records are shown. Filtering is available when JavaScript is enabled.</p></noscript></section>
+</BaseLayout>
+<script>
+  const controls = document.querySelector<HTMLElement>('#search-controls');
+  const search = document.querySelector<HTMLInputElement>('#library-search');
+  const track = document.querySelector<HTMLSelectElement>('#library-track');
+  const records = [...document.querySelectorAll<HTMLElement>('.library-entry')];
+  const status = document.querySelector('#result-status');
+  const empty = document.querySelector<HTMLElement>('#no-results');
+  if (controls && search && track) {
+    controls.hidden = false;
+    const update = () => {
+      const terms = search.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+      let count = 0;
+      records.forEach((record) => { const visible = (track.value === 'all' || record.dataset.track === track.value) && terms.every((term) => record.dataset.search?.includes(term)); record.hidden = !visible; if (visible) count++; });
+      if (status) status.textContent = `${count} ${count === 1 ? 'record' : 'records'} found`;
+      if (empty) empty.hidden = count !== 0;
+    };
+    search.addEventListener('input', update);
+    track.addEventListener('change', update);
+  }
+</script>

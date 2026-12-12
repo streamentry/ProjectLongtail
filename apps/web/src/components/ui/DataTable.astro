@@ -1,0 +1,7 @@
+---
+interface Props { caption: string; headers: string[]; rows: (string | number)[][] }
+const { caption, headers, rows } = Astro.props;
+---
+<div class="table-scroll" tabindex="0" role="region" aria-label={caption}>
+  <table><caption>{caption}</caption><thead><tr>{headers.map((header) => <th scope="col">{header}</th>)}</tr></thead><tbody>{rows.map((row) => <tr>{row.map((cell, index) => index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody></table>
+</div>

@@ -1,0 +1,68 @@
+name: Web quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: https://streamentry.github.io
+      BASE_PATH: /ProjectLongtail
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=moderate
+      - run: npm run check
+      - run: node --test tests/unit/*.test.mjs tracks/02-pocketfield/tests/*.test.mjs
+      - run: npm run build
+      - run: npm run validate
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:web
+      - run: npm run test:lighthouse
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: web-verification
+          path: |
+            playwright-report/
+            test-results/
+            .lighthouseci/
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: longtail-static-site
+          path: apps/web/dist/
+          retention-days: 14
+
+  custom-origin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE_URL: https://longtail.example
+      BASE_PATH: /
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run validate

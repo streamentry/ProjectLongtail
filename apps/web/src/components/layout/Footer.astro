@@ -1,0 +1,12 @@
+---
+import { path, repository } from '../../utils/site';
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a class="footer-brand" href={path('/')}>project longtail<span>.</span></a><p>Small enough to care.<br />Open enough to build on.</p></div>
+    <div><h2>Explore</h2><a href={path('/dossiers/')}>Offlabel</a><a href={path('/tools/')}>PocketField</a><a href={path('/advisories/')}>Upstream</a></div>
+    <div><h2>Open by design</h2><a href={repository}>Source code <svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a><a href={path('/api/index.json')}>JSON catalog</a><a href={path('/llms.txt')}>Research index</a></div>
+    <div><h2>Know the limits</h2><a href={path('/methodology/')}>Evidence standards</a><a href={path('/about/#privacy')}>Privacy &amp; licensing</a><p>Research is not medical advice.<br />Local checks are not an audit.</p></div>
+  </div>
+  <div class="container footer-bottom"><span>Independent. Public. Verifiable.</span><span>Code: MIT · Original research: CC BY 4.0</span></div>
+</footer>
