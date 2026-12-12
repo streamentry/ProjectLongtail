@@ -24,5 +24,19 @@ jobs:
       - run: python3 -m unittest discover -s tests/python -v
       - run: python3 tracks/01-offlabel/offlabel.py rank data/offlabel/evidence.example.json --output reports/offlabel
       - run: python3 tracks/01-offlabel/offlabel.py rank data/cmt1a/evidence.json --output reports/cmt1a
+      - run: python3 tracks/01-offlabel/offlabel.py rank data/wolfram-dantrolene/evidence.json --output reports/wolfram-dantrolene
       - run: python3 tracks/03-upstream/reproduce.py
       - run: python3 tracks/03-upstream/audit.py scan tracks/03-upstream/fixtures --output reports/upstream.json
+      - name: Verify contribution evidence files
+        run: |
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path('tracks/03-upstream/contributions/vite-network-interfaces')
+          manifest = json.loads((root / 'SHA256SUMS.json').read_text())
+          actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and p.name != 'SHA256SUMS.json'}
+          assert actual == set(manifest), 'Contribution evidence files are missing or unrecorded'
+          for name, expected in manifest.items():
+              assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected, f'Checksum mismatch: {name}'
+          print(f'Verified {len(manifest)} contribution evidence files')
+          PY

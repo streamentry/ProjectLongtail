@@ -2,6 +2,9 @@
 
 Verification date: **2026-12-12**.
 
+This is the historical v0.1.0 engineering record. Continued work and external
+completion criteria are tracked in [mission status](MISSION_STATUS.md).
+
 This is the first complete **repository release**: a deployable publishing site,
 a functioning offline utility, reproducible research/security workflows, and
 automated release checks. Production deployment is intentionally deferred by

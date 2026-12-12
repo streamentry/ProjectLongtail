@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['', 'about/', 'methodology/', 'library/', 'dossiers/', 'tools/', 'advisories/', 'dossiers/cmt1a-ascorbic-acid-evidence-audit/', 'tools/pocketfield-notes/', 'advisories/path-containment-reproduction/'];
+const pages = ['', 'about/', 'methodology/', 'library/', 'dossiers/', 'tools/', 'advisories/', 'dossiers/cmt1a-ascorbic-acid-evidence-audit/', 'dossiers/wolfram-dantrolene-replication-audit/', 'tools/pocketfield-notes/', 'advisories/path-containment-reproduction/'];
 
 for (const path of pages) {
   test(`${path || 'home'} is usable and accessible`, async ({ page }) => {
@@ -28,7 +28,7 @@ test('navigation and machine catalog connect to real content', async ({ page, re
   const response = await request.get(new URL('api/index.json', baseURL).href);
   expect(response.ok()).toBe(true);
   const catalog = await response.json();
-  expect(catalog.entries).toHaveLength(4);
+  expect(catalog.entries).toHaveLength(5);
   for (const entry of catalog.entries) {
     expect(entry.summary).toHaveLength(3);
     expect(entry.limitations.length).toBeGreaterThan(0);
@@ -58,14 +58,14 @@ test('missing pages show a useful 404', async ({ page }) => {
 
 test('catalog filters have useful results and a recoverable empty state', async ({ page }) => {
   await page.goto('library/');
-  await expect(page.locator('.library-entry:visible')).toHaveCount(4);
+  await expect(page.locator('.library-entry:visible')).toHaveCount(5);
   await page.locator('#library-track').selectOption('tools');
   await expect(page.locator('.library-entry:visible')).toHaveCount(1);
   await page.getByLabel('Search titles, topics, and descriptions').fill('no-such-result');
   await expect(page.locator('#no-results')).toBeVisible();
   await page.getByLabel('Search titles, topics, and descriptions').fill('');
   await page.locator('#library-track').selectOption('all');
-  await expect(page.locator('.library-entry:visible')).toHaveCount(4);
+  await expect(page.locator('.library-entry:visible')).toHaveCount(5);
 });
 
 test('citation text stays available when clipboard access fails', async ({ page }) => {

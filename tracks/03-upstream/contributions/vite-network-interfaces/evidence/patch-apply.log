@@ -1,0 +1,3 @@
+Command: git apply --check <CONTRIBUTION>/upstream.patch
+Baseline: b021d811b97b565993924d8711a1162926ad4d52
+Exit code: 0

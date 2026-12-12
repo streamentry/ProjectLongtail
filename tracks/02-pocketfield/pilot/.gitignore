@@ -1,0 +1,4 @@
+private/
+results/
+reports/
+*.filled.csv

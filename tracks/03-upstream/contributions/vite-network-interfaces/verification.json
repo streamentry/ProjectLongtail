@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-12",
+  "environment": {
+    "node": "24.24.0",
+    "libuv": "1.52.1",
+    "pnpm": "12.26.0",
+    "vitest": "5.1.2",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "dependency_install": {
+    "command": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx --yes pnpm@12.26.0 install --frozen-lockfile --filter @vitejs/vite-monorepo --filter vite",
+    "exit_code": 0,
+    "lockfile_modified": false
+  },
+  "checks": [
+    {
+      "name": "baseline-utils-with-new-cases",
+      "command": "npx --yes pnpm@12.26.0 run test-unit packages/vite/src/node/__tests__/utils.spec.ts",
+      "exit_code": 1,
+      "passed": 140,
+      "failed": 7,
+      "skipped": 1,
+      "expected_failure": true,
+      "log": "evidence/before-utils.log",
+      "note": "Six added failure cases and one existing OS-sensitive test failed. Parameterized registration was later restyled to for...of without changing case coverage."
+    },
+    {
+      "name": "baseline-compiled-runtime-actual-os",
+      "command": "node <CONTRIBUTION>/reproduce.mjs <CHECKOUT>",
+      "exit_code": 1,
+      "expected_failure": true,
+      "error_code": "ERR_SYSTEM_ERROR",
+      "syscall": "uv_interface_addresses",
+      "log": "evidence/before-runtime.log"
+    },
+    {
+      "name": "patched-utils",
+      "command": "npx --yes pnpm@12.26.0 run test-unit packages/vite/src/node/__tests__/utils.spec.ts",
+      "exit_code": 0,
+      "passed": 147,
+      "failed": 0,
+      "skipped": 1,
+      "log": "evidence/after-utils.log"
+    },
+    {
+      "name": "patched-utils-and-logger",
+      "command": "npx --yes pnpm@12.26.0 run test-unit packages/vite/src/node/__tests__/utils.spec.ts packages/vite/src/node/__tests__/logger.spec.ts",
+      "exit_code": 0,
+      "passed": 153,
+      "failed": 0,
+      "skipped": 1,
+      "log": "evidence/after-utils-and-logger.log"
+    },
+    {
+      "name": "patched-vite-package-build",
+      "command": "npx --yes pnpm@12.26.0 --filter vite run build",
+      "exit_code": 0,
+      "includes": [
+        "bundle",
+        "bundled declarations",
+        "tsc --project tsconfig.check.json"
+      ],
+      "log": "evidence/after-build.log"
+    },
+    {
+      "name": "patched-runtime-actual-os",
+      "command": "node <CONTRIBUTION>/reproduce.mjs <CHECKOUT>",
+      "exit_code": 0,
+      "http_status": 200,
+      "enumeration_unavailable": true,
+      "log": "evidence/after-runtime.log"
+    },
+    {
+      "name": "patched-runtime-simulated-os",
+      "command": "node <CONTRIBUTION>/reproduce.mjs <CHECKOUT> --simulate",
+      "exit_code": 0,
+      "http_status": 200,
+      "enumeration_unavailable": true,
+      "log": "evidence/after-simulated-runtime.log"
+    },
+    {
+      "name": "format",
+      "command": "npx --yes pnpm@12.26.0 exec oxfmt --check packages/vite/src/node/utils.ts packages/vite/src/node/__tests__/utils.spec.ts",
+      "exit_code": 0,
+      "log": "evidence/format.log"
+    },
+    {
+      "name": "lint",
+      "command": "npx --yes pnpm@12.26.0 exec oxlint packages/vite/src/node/utils.ts packages/vite/src/node/__tests__/utils.spec.ts",
+      "exit_code": 0,
+      "log": "evidence/lint.log"
+    },
+    {
+      "name": "patch-clean-baseline",
+      "command": "git apply --check <CONTRIBUTION>/upstream.patch",
+      "exit_code": 0,
+      "applied_files_match_verified_checkout": true,
+      "log": "evidence/patch-apply.log"
+    },
+    {
+      "name": "patch-whitespace",
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "not_run": [
+    "Full upstream monorepo unit suite",
+    "Upstream browser and ecosystem suites",
+    "Multi-platform matrix",
+    "Separate baseline --simulate runtime recording"
+  ],
+  "limitations": [
+    "Local verification is not upstream acceptance.",
+    "No security impact established.",
+    "Search results may omit related work; repeat duplicate check before submission.",
+    "Raw log checkout prefixes are normalized to <CHECKOUT>."
+  ]
+}

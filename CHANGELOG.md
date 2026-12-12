@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0 — 2026-12-12
+
+- Add the Wolfram/dantrolene candidate audit with FDA provenance, original
+  aggregate annotations, unresolved paper/registry differences, and an unsent
+  expert-review packet. Scientific review and efficacy remain unestablished.
+- Prepare a minimal Vite network-interface robustness patch with upstream
+  regression tests, a portable reproducer, and before/after evidence. It remains
+  unsubmitted and does not count as an accepted security patch.
+- Add an English/Vietnamese five-person PocketField pilot pack and a local
+  evaluator that preserves missing denominators and never reports mission impact.
+- Record the original alternative impact routes and their required external
+  evidence; keep production deployment deferred.
+
 ## 0.1.0 — 2026-12-12
 
 - Implement the Astro 7 publishing site and all three track entry points.

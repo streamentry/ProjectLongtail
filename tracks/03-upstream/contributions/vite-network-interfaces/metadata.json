@@ -1,0 +1,25 @@
+{
+  "id": "vite-network-interfaces",
+  "title": "Keep a listening Vite server usable when interface enumeration fails",
+  "prepared_on": "2026-12-12",
+  "repository": "https://github.com/vitejs/vite",
+  "commit": "b021d811b97b565993924d8711a1162926ad4d52",
+  "upstream_package_version": "8.4.2",
+  "classification": "robustness",
+  "security_vulnerability_claimed": false,
+  "status": "confirmed-locally-patch-prepared",
+  "submission_status": "not-submitted",
+  "acceptance_status": "not-accepted",
+  "counts_toward_accepted_security_patches": false,
+  "external_issue_url": null,
+  "external_pr_url": null,
+  "ai_assisted": true,
+  "human_review_required_before_submission": true,
+  "files_changed_upstream": [
+    "packages/vite/src/node/utils.ts",
+    "packages/vite/src/node/__tests__/utils.spec.ts"
+  ],
+  "patch_sha256": "2717654fb2e2c1f3c93d0a84e2ae55028a638bb7694330e91e9e0d4805b5c1e9",
+  "contribution_policy": "https://github.com/vitejs/vite/blob/b021d811b97b565993924d8711a1162926ad4d52/CONTRIBUTING.md#ai-policy",
+  "scope": "Local source and harmless local fixture only; no external target testing or maintainer contact."
+}

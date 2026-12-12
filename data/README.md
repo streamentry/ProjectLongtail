@@ -5,6 +5,7 @@ Never place credentials, personal information, unpublished security findings,
 or patient-level data here.
 
 - `cmt1a/`: selected published trial annotations; pending independent review.
+- `wolfram-dantrolene/`: repurposing candidate audit, aggregate trial-registry extraction, and source provenance; pending independent review.
 - `offlabel/`: explicitly labeled synthetic fixtures for the evidence workflow.
 - Other track fixtures document their origin and permitted use in their own README.
 
