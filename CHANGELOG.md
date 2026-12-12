@@ -9,6 +9,7 @@
   and reveal backup actions immediately.
 - Preserve entry-specific accessible names, confirmation and undo, keyboard
   focus, and existing local data. Refresh the offline app-shell cache.
+- Reserve status positions so offline readiness updates do not move the workspace.
 
 ## 0.2.0 — 2026-12-12
 
