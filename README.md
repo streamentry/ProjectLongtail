@@ -149,7 +149,10 @@ docs/                     Architecture, deployment, release status
 
 ## Contribution and license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and
-[the architecture decisions](docs/ARCHITECTURE.md). Original code is
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md),
+[AGENTS.md](AGENTS.md), [DESIGN.md](DESIGN.md),
+[the architecture decisions](docs/ARCHITECTURE.md), and the
+[bottleneck proposal form](https://github.com/streamentry/ProjectLongtail/issues/new?template=bottleneck-proposal.yml)
+(never post unpatched vulnerabilities in public issues). Original code is
 [MIT](LICENSE); original research and data annotations are
 [CC BY 4.0](LICENSE-CONTENT.md). Third-party data and font assets retain their licenses.
