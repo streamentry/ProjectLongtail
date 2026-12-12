@@ -15,8 +15,10 @@ It does not recommend treatment, establish efficacy, or claim a new discovery.
 
 The [review packet](../../tracks/01-offlabel/review-packets/wolfram-dantrolene/REVIEW_PACKET.md)
 defines the falsifiable question and the information required before any new
-research commitment. The [review-request draft](../../tracks/01-offlabel/review-packets/wolfram-dantrolene/REVIEW_REQUEST_DRAFT.md)
-has not been sent. No lab or foundation has reviewed or accepted this work.
+research commitment. The [review request](../../tracks/01-offlabel/review-packets/wolfram-dantrolene/REVIEW_REQUEST_DRAFT.md)
+was submitted to The Snow Foundation on 2026-12-12; its form acknowledged the
+submission. See the [outreach log](../../tracks/01-offlabel/review-packets/wolfram-dantrolene/OUTREACH_LOG.md).
+No substantive lab or foundation review or acceptance has been recorded.
 
 ## Reproduce the evidence queue
 

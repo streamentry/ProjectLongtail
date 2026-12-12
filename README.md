@@ -34,8 +34,10 @@ does not automatically satisfy any of them.
 - [PocketField field pilot](tracks/02-pocketfield/pilot/README.md): English/Vietnamese task scripts, blank observations, privacy boundaries, and continuation criteria.
 - [Upstream contribution work](tracks/03-upstream/README.md): reproducible local findings and the status of prepared contributions.
 
-Draft review requests are unsent. Pilot templates contain no field observations.
-Production deployment remains deferred.
+The Wolfram review request was submitted to The Snow Foundation on 2026-12-12;
+the [submission record](tracks/01-offlabel/review-packets/wolfram-dantrolene/OUTREACH_LOG.md)
+contains the website acknowledgment. Substantive review remains pending. Pilot
+templates contain no field observations. Production deployment remains deferred.
 
 ## Run locally
 

@@ -205,6 +205,8 @@ Reproduction commands are in the review packet.
 The expected output retains one candidate and reports two pending studies,
 zero reviewed studies, and `scoring_status: not_scored`. A numeric zero therefore
 means unreviewed, not no evidence. Software validation and source checks do not
-constitute an independent clinical review. No review request has been sent;
-no lab or foundation acceptance is claimed. Original
-annotations are CC BY 4.0, with source rights retained.
+constitute an independent clinical review. The Snow Foundation's contact form
+acknowledged the authorized review request on 2026-12-12; see the
+[submission record](https://github.com/streamentry/ProjectLongtail/blob/main/tracks/01-offlabel/review-packets/wolfram-dantrolene/OUTREACH_LOG.md).
+Substantive review remains pending, and no lab or foundation acceptance is
+claimed. Original annotations are CC BY 4.0, with source rights retained.
