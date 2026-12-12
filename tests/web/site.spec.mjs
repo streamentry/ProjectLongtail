@@ -36,7 +36,7 @@ test('navigation and machine catalog connect to real content', async ({ page, re
   await page.goto('tools/pocketfield-notes/');
   const app = page.locator('a[href$="/field/"]').first();
   await app.click();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Keep the work moving');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fieldbook');
 });
 
 test('the site remains readable without JavaScript', async ({ browser, baseURL }) => {

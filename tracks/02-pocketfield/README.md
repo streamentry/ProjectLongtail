@@ -27,16 +27,19 @@ supported for development.
 
 ## Use it
 
-1. Open the app while connected. Wait for **Ready to use offline**. Its service
+1. Open the app while connected. Wait for **Offline ready**. Its service
    worker caches the complete app shell, including both languages.
-2. Add a field note with a title and optional details, or add a supply with a
-   quantity and unit. Mark supplies collected as you prepare them.
+2. Choose **Note** or **Supply**, enter a title, and select **Save**. Expand
+   **Add details** when needed. Supplies also have a quantity, unit, and collected
+   checkbox. Familiar icons accompany the short action labels.
 3. Search text or filter notes, supplies, and outstanding supplies. Edit entries
    in place. Deletion requires confirmation and provides undo for 20 seconds.
 4. Select **Tiếng Việt** for the Vietnamese interface. The preference is saved
    with the fieldbook.
-5. Export a **JSON backup** regularly. Use **Import backup** to merge it into a
-   new browser or device. Export CSV for spreadsheet use.
+5. Open **Backups** and select **Back up JSON** regularly. Use **Import JSON**
+   to merge it into a new browser or device. **Export CSV** is for spreadsheets.
+   The Help button explains offline use, backups, and privacy. Storage failures
+   remain visible in the main screen and automatically reveal backup actions.
 
 Browsers that support installation offer **Install app** or **Add to Home
 Screen**. Installation is optional; offline access works in a normal browser
@@ -110,8 +113,8 @@ requests within its scope. It does not cache research pages or user data.
 Precache installation is atomic. The app reports readiness after its worker is
 active. The worker claims open clients and serves its cached shell while offline.
 Cache names include the deployment path; upgrading one deployment does not
-delete a different deployment's cache. Increment `v1` in `service-worker.js`
-whenever any shell file changes, so already-installed clients receive the new
+delete a different deployment's cache. Increment the cache version (`v2` in this
+release) in `service-worker.js` whenever a shell file changes, so installed clients receive the new
 shell when their browser checks for an update. Serve `service-worker.js` with
 `Cache-Control: no-cache`. Serve other files normally; no custom server is needed.
 
@@ -140,7 +143,8 @@ CHROMIUM_PATH=/path/to/chromium node tracks/02-pocketfield/tests/browser-smoke.m
 
 This exercises actual offline reloads and writes, create/edit/search/filter,
 delete/cancel/undo, JSON import and export, CSV safety, Vietnamese persistence,
-375 px layout, multi-tab conflicts, corrupted data recovery, and storage failure.
+375/320 px layouts, keyboard-operated Help and expandable details/backups,
+multi-tab conflicts, corrupted data recovery, and storage failure.
 
 Browser acceptance checklist (also suitable for Playwright):
 
@@ -153,7 +157,7 @@ Browser acceptance checklist (also suitable for Playwright):
    are rejected and valid text is rendered inertly, without script execution.
 5. Export a title beginning `=HYPERLINK(...)`; inspect CSV for the leading
    apostrophe and properly escaped quotes.
-6. Wait for **Ready to use offline**, disable network, reload `/field/`, create
+6. Wait for **Offline ready**, disable network, reload `/field/`, create
    another note, and reload again. Confirm the app and new note still work.
 7. Simulate a `localStorage.setItem` failure and invalid saved JSON. Confirm the
    memory-only and recovery states describe actual persistence behavior.
