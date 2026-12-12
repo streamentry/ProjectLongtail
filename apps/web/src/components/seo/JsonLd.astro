@@ -1,0 +1,7 @@
+---
+interface Props { data: unknown }
+const { data } = Astro.props;
+// Prevent a source string containing </script> from escaping the JSON script element.
+const json = JSON.stringify(data).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+---
+<script type="application/ld+json" set:html={json} />

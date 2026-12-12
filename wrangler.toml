@@ -1,0 +1,6 @@
+name = "project-longtail"
+compatibility_date = "2026-12-12"
+
+[assets]
+directory = "./apps/web/dist"
+not_found_handling = "404-page"

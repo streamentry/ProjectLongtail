@@ -1,0 +1,26 @@
+---
+import type { Entry } from '../../utils/content';
+import { absolute, dateISO } from '../../utils/site';
+interface Props { entry: Entry }
+const { entry } = Astro.props;
+const url = absolute(`/${entry.collection}/${entry.id}/`);
+const authors = entry.data.authors.map((author) => author.name);
+const bibEscape = (text: string) => text.replace(/\\/g, '\\textbackslash{}').replace(/[{}%&#_]/g, (char) => `\\${char}`);
+const bibtex = `@misc{longtail_${entry.id.replace(/[-/]/g, '_')},\n  author = {${authors.map(bibEscape).join(' and ')}},\n  title = {${bibEscape(entry.data.title)}},\n  year = {${entry.data.published.getUTCFullYear()}},\n  publisher = {Project Longtail},\n  url = {${url}},\n  note = {${entry.data.status}; updated ${dateISO(entry.data.updated)}}\n}`;
+---
+<section class="citation-box" aria-labelledby="cite-heading">
+  <div class="section-label"><h2 id="cite-heading">Cite this work</h2><span class="eyebrow">Keep the context attached</span></div>
+  <p class="citation-apa">{authors.join(', ')}. ({entry.data.published.getUTCFullYear()}). <em>{entry.data.title}</em>. Project Longtail. <a href={url}>{url}</a></p>
+  <details><summary>BibTeX</summary><pre id="bibtex"><code>{bibtex}</code></pre><button type="button" class="button small secondary" data-copy-citation hidden>Copy BibTeX</button><span class="copy-status" aria-live="polite"></span></details>
+</section>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-citation]').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const status = button.nextElementSibling;
+      const text = button.parentElement?.querySelector('pre')?.textContent ?? '';
+      try { await navigator.clipboard.writeText(text); if (status) status.textContent = 'Copied.'; }
+      catch { if (status) status.textContent = 'Select and copy the text above.'; }
+    });
+  });
+</script>

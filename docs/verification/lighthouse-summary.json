@@ -1,0 +1,26 @@
+{
+  "measurement": "Local simulated-mobile Lighthouse lab run; not real-user Core Web Vitals.",
+  "scores": [
+    {
+      "page": "home",
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    {
+      "page": "dossier",
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    {
+      "page": "pocketfield",
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "cases": 507,
+  "fixed_regressions": 0,
+  "limitations": [
+    "All files exist only in a disposable directory created by this program.",
+    "This demonstrates a class of bug in owned toy code, not a vulnerability in an upstream project.",
+    "The fixed guard models path validation only; concurrent filesystem changes and atomic file opening are outside its scope.",
+    "Generated cases use a fixed seed and native filesystem semantics; this is a regression corpus, not exhaustive fuzzing."
+  ],
+  "named_cases": [
+    {
+      "case": "inside file",
+      "expected": true,
+      "fixed_result": true,
+      "vulnerable_result": true
+    },
+    {
+      "case": "root itself",
+      "expected": true,
+      "fixed_result": true,
+      "vulnerable_result": true
+    },
+    {
+      "case": "same-prefix sibling",
+      "expected": false,
+      "fixed_result": false,
+      "vulnerable_result": true
+    },
+    {
+      "case": "absolute outside path",
+      "expected": false,
+      "fixed_result": false,
+      "vulnerable_result": true
+    },
+    {
+      "case": "parent traversal",
+      "expected": false,
+      "fixed_result": false,
+      "vulnerable_result": false
+    },
+    {
+      "case": "normalizes inside root",
+      "expected": true,
+      "fixed_result": true,
+      "vulnerable_result": true
+    },
+    {
+      "case": "symlink outside root",
+      "expected": false,
+      "fixed_result": false,
+      "vulnerable_result": true
+    }
+  ],
+  "passed": true,
+  "schema_version": 1,
+  "seed": 1367,
+  "status": "owned_synthetic_fixture",
+  "symlink_case_tested": true,
+  "vulnerable_failures_reproduced": 253
+}

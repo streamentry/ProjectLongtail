@@ -1,0 +1,28 @@
+name: Research pipelines
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 -m unittest discover -s tests/python -v
+      - run: python3 tracks/01-offlabel/offlabel.py rank data/offlabel/evidence.example.json --output reports/offlabel
+      - run: python3 tracks/01-offlabel/offlabel.py rank data/cmt1a/evidence.json --output reports/cmt1a
+      - run: python3 tracks/03-upstream/reproduce.py
+      - run: python3 tracks/03-upstream/audit.py scan tracks/03-upstream/fixtures --output reports/upstream.json
