@@ -1,0 +1,33 @@
+name: Bottleneck Proposal or Track Feedback
+description: Propose a neglected problem, evidence gap, or field constraint across Track 01, 02, or 03 (NO unpatched vulnerabilities)
+labels: ["triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **SECURITY / CVD WARNING:** Do **not** post unpatched third-party vulnerabilities, zero-day details, or exploit PoCs in public issues. Follow `SECURITY.md` and report directly to the upstream project's private security channel.
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options:
+        - "01 / Offlabel (rare-disease evidence audit)"
+        - "02 / PocketField (offline last-mile utility)"
+        - "03 / Upstream (public OSS security tooling / patched advisory)"
+        - "Web workbench / catalog / documentation"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Concrete bottleneck and public evidence
+      description: Describe the neglected gap, existing public sources/data, and what verifiable artifact would help.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety & CVD check
+      options:
+        - label: This issue contains no unpatched vulnerability details, exploit PoCs, patient records, or personal identifying information.
+          required: true
