@@ -14,6 +14,17 @@ function element(tag, className, text) {
   return node;
 }
 
+function icon(name) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  node.setAttribute('class', 'icon');
+  node.setAttribute('aria-hidden', 'true');
+  node.setAttribute('focusable', 'false');
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  use.setAttribute('href', `#icon-${name}`);
+  node.append(use);
+  return node;
+}
+
 function download(content, filename, type) {
   const url = URL.createObjectURL(new Blob([content], { type }));
   const link = element('a');
@@ -34,14 +45,19 @@ function notify(key, undo = false) {
 }
 
 function showStatus() {
-  $('network-status').textContent = t(navigator.onLine ? 'online' : 'offline');
+  $('network-label').textContent = t(navigator.onLine ? 'online' : 'offline');
   $('network-status').classList.toggle('is-offline', !navigator.onLine);
-  $('offline-status').textContent = t(state.offline);
+  $('network-status').querySelector('use').setAttribute('href', `#icon-${navigator.onLine ? 'wifi' : 'wifi-off'}`);
+  $('offline-label').textContent = t(state.offline);
   $('offline-status').classList.toggle('is-ready', state.offline === 'offlineReady');
-  $('storage-status').textContent = t(state.blocked ? 'storageBlocked' : state.persisted ? 'storageSaved' : 'storageMemory');
+  $('offline-status').querySelector('use').setAttribute('href', `#icon-${state.offline === 'offlineReady' ? 'check' : 'cloud'}`);
+  $('storage-label').textContent = t(state.blocked ? 'storageBlocked' : state.persisted ? 'storageSaved' : 'storageMemory');
+  $('storage-status').classList.toggle('needs-attention', Boolean(state.blocked) || !state.persisted);
   const warning = state.blocked === 'corrupt' ? 'corruptError' : state.blocked === 'conflict' ? 'conflictError' : !state.persisted ? 'storageError' : null;
   $('storage-warning').hidden = !warning;
   $('storage-warning-text').textContent = warning ? t(warning) : '';
+  // Make backup actions immediately available when persistence needs attention.
+  if (warning) $('backup-tools').open = true;
   $('recover').hidden = state.blocked !== 'corrupt';
   $('reset-storage').hidden = state.blocked !== 'corrupt';
   $('reload').hidden = state.blocked !== 'conflict';
@@ -113,12 +129,19 @@ function renderLanguage() {
   document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = t(node.dataset.i18n); });
   document.querySelectorAll('[data-placeholder]').forEach(node => { node.setAttribute('placeholder', t(node.dataset.placeholder)); });
   document.querySelector('.skip-link').textContent = state.language === 'vi' ? 'Đi đến sổ tay' : 'Skip to fieldbook';
-  document.querySelector('nav').setAttribute('aria-label', state.language === 'vi' ? 'Điều hướng công cụ' : 'Tool navigation');
-  document.querySelector('.stats').setAttribute('aria-label', state.language === 'vi' ? 'Tóm tắt sổ tay' : 'Fieldbook summary');
-  $('form-heading').textContent = t(state.editing ? 'editingEntry' : 'newEntry');
-  $('save-label').textContent = t(state.editing ? 'update' : 'save');
+  document.querySelector('nav').setAttribute('aria-label', t('navigationLabel'));
+  document.querySelector('.stats').setAttribute('aria-label', t('summaryLabel'));
+  renderComposerState();
   showStatus();
   renderEntries();
+}
+
+function renderComposerState() {
+  $('form-heading').textContent = t(state.editing ? 'editingEntry' : 'newEntry');
+  $('save-label').textContent = t(state.editing ? 'update' : 'save');
+  $('cancel-edit').hidden = !state.editing;
+  document.querySelector('.composer').classList.toggle('is-editing', Boolean(state.editing));
+  document.querySelector('.composer .section-top use').setAttribute('href', `#icon-${state.editing ? 'edit' : 'plus'}`);
 }
 
 function renderEntries() {
@@ -138,7 +161,9 @@ function renderEntries() {
     const card = element('article', `entry-card ${entry.kind}${entry.done && entry.kind === 'supply' ? ' is-done' : ''}`);
     card.dataset.id = entry.id;
     const top = element('div', 'entry-top');
-    top.append(element('span', 'entry-kind', t(entry.kind)));
+    const kind = element('span', 'entry-kind');
+    kind.append(icon(entry.kind), element('span', '', t(entry.kind)));
+    top.append(kind);
     if (entry.kind === 'supply') top.append(element('span', 'quantity', `${entry.quantity} ${entry.unit}`.trim()));
     card.append(top);
     const title = element('h3', 'entry-title', entry.title);
@@ -163,22 +188,27 @@ function renderEntries() {
           if (next) next.focus(); else $('filter').focus();
         } else checkbox.checked = entry.done;
       });
-      completion.append(checkbox, element('span', '', t(entry.done ? 'completed' : 'notCompleted')));
+      completion.append(checkbox, element('span', '', t(entry.done ? 'completed' : 'open')));
       card.append(completion);
     }
     const bottom = element('div', 'entry-bottom');
-    const stamp = element('time', '', `${t('updated')} ${dateFormat.format(new Date(entry.updatedAt))}`);
+    const stamp = element('time', '', dateFormat.format(new Date(entry.updatedAt)));
     stamp.dateTime = entry.updatedAt;
+    stamp.title = `${t('updated')} ${stamp.textContent}`;
     bottom.append(stamp);
     const actions = element('div', 'entry-actions');
-    const edit = element('button', 'text-button', t('edit'));
+    const edit = element('button', 'icon-button');
+    edit.append(icon('edit'));
     edit.type = 'button';
     edit.setAttribute('aria-label', `${t('edit')}: ${entry.title}`);
+    edit.title = t('edit');
     edit.disabled = Boolean(state.blocked);
     edit.addEventListener('click', () => editEntry(entry));
-    const remove = element('button', 'text-button danger', t('remove'));
+    const remove = element('button', 'icon-button danger');
+    remove.append(icon('trash'));
     remove.type = 'button';
     remove.setAttribute('aria-label', `${t('remove')}: ${entry.title}`);
+    remove.title = t('remove');
     remove.disabled = Boolean(state.blocked);
     remove.addEventListener('click', () => confirmAction('deleteTitle', 'deleteDescription', 'deleteConfirm', entry.title, () => {
       if (commit(state.entries.filter(current => current.id !== entry.id))) {
@@ -214,9 +244,8 @@ function setKind(kind) {
 function resetForm() {
   $('entry-form').reset();
   state.editing = null;
-  $('form-heading').textContent = t('newEntry');
-  $('save-label').textContent = t('save');
-  $('cancel-edit').hidden = true;
+  renderComposerState();
+  $('entry-extra').open = false;
   $('form-error').hidden = true;
   setKind('note');
 }
@@ -228,9 +257,8 @@ function editEntry(entry) {
   $('entry-quantity').value = entry.quantity;
   $('entry-unit').value = entry.unit;
   setKind(entry.kind);
-  $('form-heading').textContent = t('editingEntry');
-  $('save-label').textContent = t('update');
-  $('cancel-edit').hidden = false;
+  renderComposerState();
+  $('entry-extra').open = Boolean(entry.body);
   $('form-error').hidden = true;
   $('entry-title').focus();
   $('form-heading').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
@@ -264,6 +292,11 @@ $('entry-form').addEventListener('submit', event => {
 
 document.querySelectorAll('input[name="kind"]').forEach(input => input.addEventListener('change', () => setKind(input.value)));
 $('cancel-edit').addEventListener('click', () => { resetForm(); $('entry-title').focus(); });
+$('help-button').addEventListener('click', () => {
+  $('help-dialog').showModal();
+  $('help-close').focus();
+});
+$('help-dialog').addEventListener('close', () => $('help-button').focus());
 $('language').addEventListener('change', () => {
   state.language = $('language').value;
   commit(state.entries);

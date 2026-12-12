@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.1 — 2026-12-12
+
+- Simplify PocketField with a compact workspace, consistent offline SVG icons,
+  short English/Vietnamese labels, and larger action targets.
+- Keep optional details and backup tools expandable, and move longer offline
+  and privacy guidance into accessible Help. Storage failures stay prominent
+  and reveal backup actions immediately.
+- Preserve entry-specific accessible names, confirmation and undo, keyboard
+  focus, and existing local data. Refresh the offline app-shell cache.
+- Reserve status positions so offline readiness updates do not move the workspace.
+
 ## 0.2.0 — 2026-12-12
 
 - Add the Wolfram/dantrolene candidate audit with FDA provenance, original
