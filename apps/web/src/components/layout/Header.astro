@@ -1,7 +1,12 @@
 ---
 import { path, repository } from '../../utils/site';
+import Icon, { type IconName } from '../ui/Icon.astro';
 const current = Astro.url.pathname;
-const nav = [{ label: 'The work', href: '/library/' }, { label: 'Our method', href: '/methodology/' }, { label: 'About', href: '/about/' }];
+const nav: { label: string; href: string; icon: IconName }[] = [
+  { label: 'Work', href: '/library/', icon: 'layers' },
+  { label: 'Method', href: '/methodology/', icon: 'compass' },
+  { label: 'About', href: '/about/', icon: 'info' },
+];
 ---
 <header class="site-header">
   <div class="container header-inner">
@@ -10,7 +15,7 @@ const nav = [{ label: 'The work', href: '/library/' }, { label: 'Our method', hr
       <span>project<span class="brand-name">longtail<span class="brand-dot">.</span></span></span>
     </a>
     <nav aria-label="Main navigation">
-      {nav.map((item) => <a href={path(item.href)} aria-current={current === path(item.href) ? 'page' : undefined}>{item.label}</a>)}
+      {nav.map((item) => <a class="nav-icon-link" href={path(item.href)} aria-current={current === path(item.href) ? 'page' : undefined}><Icon name={item.icon} size={14} /><span>{item.label}</span></a>)}
       <a class="github-link" href={repository}>GitHub <span aria-hidden="true"><svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a>
     </nav>
   </div>

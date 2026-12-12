@@ -1,13 +1,15 @@
 ---
 import type { Entry } from '../../utils/content';
 import { path, dateLabel, dateISO, tracks, statusLabels } from '../../utils/site';
+import Icon, { type IconName } from './Icon.astro';
 interface Props { entry: Entry }
 const { entry } = Astro.props;
 const track = tracks[entry.collection];
+const trackIcon: IconName = entry.collection === 'dossiers' ? 'flask' : entry.collection === 'tools' ? 'smartphone' : 'shield';
 ---
 <article class={`entry-card ${track.color}`}>
-  <div class="card-top"><span class="eyebrow">{track.number} / {track.name}</span><span class="status">{statusLabels[entry.data.status]}</span></div>
+  <div class="card-top"><span class="eyebrow inline-icon"><Icon name={trackIcon} size={13} /> {track.number} / {track.name}</span><span class="status">{statusLabels[entry.data.status]}</span></div>
   <h3><a href={path(`/${entry.collection}/${entry.id}/`)}>{entry.data.title}</a></h3>
   <p>{entry.data.description}</p>
-  <div class="card-bottom"><time datetime={dateISO(entry.data.updated)}>{dateLabel(entry.data.updated)}</time><span aria-hidden="true"><svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></div>
+  <div class="card-bottom"><span class="inline-icon"><Icon name="clock" size={13} /> <time datetime={dateISO(entry.data.updated)}>{dateLabel(entry.data.updated)}</time></span><span aria-hidden="true"><svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></div>
 </article>
