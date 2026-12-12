@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "title": "Selected NCT02829268 registry fields with original audit annotations",
+  "license": "CC-BY-4.0",
+  "license_scope": "Original selection and annotations; underlying government-hosted record retains its own terms.",
+  "source_url": "https://clinicaltrials.gov/study/NCT02829268",
+  "retrieval_url": "https://clinicaltrials.gov/api/v2/studies/NCT02829268",
+  "accessed_at": "2026-12-12",
+  "review_status": "pending",
+  "cohort_id": "NCT02829268",
+  "not_an_independent_replication": true,
+  "status_module": {
+    "statusVerifiedDate": "2024-02",
+    "overallStatus": "COMPLETED",
+    "expandedAccessInfo": {
+      "hasExpandedAccess": false
+    },
+    "startDateStruct": {
+      "date": "2017-01",
+      "type": "ACTUAL"
+    },
+    "primaryCompletionDateStruct": {
+      "date": "2023-02",
+      "type": "ACTUAL"
+    },
+    "completionDateStruct": {
+      "date": "2023-02",
+      "type": "ACTUAL"
+    },
+    "studyFirstSubmitDate": "2016-07-06",
+    "studyFirstSubmitQcDate": "2016-07-07",
+    "studyFirstPostDateStruct": {
+      "date": "2016-07-12",
+      "type": "ESTIMATED"
+    },
+    "resultsFirstSubmitDate": "2024-01-02",
+    "resultsFirstSubmitQcDate": "2024-02-16",
+    "resultsFirstPostDateStruct": {
+      "date": "2024-03-13",
+      "type": "ACTUAL"
+    },
+    "lastUpdateSubmitDate": "2024-02-16",
+    "lastUpdatePostDateStruct": {
+      "date": "2024-03-13",
+      "type": "ACTUAL"
+    }
+  },
+  "design_module": {
+    "studyType": "INTERVENTIONAL",
+    "phases": [
+      "PHASE1",
+      "PHASE2"
+    ],
+    "designInfo": {
+      "allocation": "NON_RANDOMIZED",
+      "interventionModel": "SINGLE_GROUP",
+      "primaryPurpose": "TREATMENT",
+      "maskingInfo": {
+        "masking": "NONE"
+      }
+    },
+    "enrollmentInfo": {
+      "count": 21,
+      "type": "ACTUAL"
+    }
+  },
+  "participant_flow": {
+    "source_path": "resultsSection.participantFlowModule",
+    "groups": [
+      {
+        "id": "FG000",
+        "title": "Pediatric"
+      },
+      {
+        "id": "FG001",
+        "title": "Adult"
+      }
+    ],
+    "periods": [
+      {
+        "title": "Overall Study",
+        "milestones": [
+          {
+            "type": "STARTED",
+            "achievements": [
+              {
+                "groupId": "FG000",
+                "numSubjects": "8"
+              },
+              {
+                "groupId": "FG001",
+                "numSubjects": "13"
+              }
+            ]
+          },
+          {
+            "type": "COMPLETED",
+            "achievements": [
+              {
+                "groupId": "FG000",
+                "numSubjects": "8"
+              },
+              {
+                "groupId": "FG001",
+                "numSubjects": "11"
+              }
+            ]
+          },
+          {
+            "type": "NOT COMPLETED",
+            "achievements": [
+              {
+                "groupId": "FG000",
+                "numSubjects": "0"
+              },
+              {
+                "groupId": "FG001",
+                "numSubjects": "2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "posted_outcomes": [
+    {
+      "source_path": "resultsSection.outcomeMeasuresModule.outcomeMeasures[0]",
+      "type": "PRIMARY",
+      "title": "Number of Participants With Treatment-related Adverse Events as Assessed by Liver Function Tests",
+      "time_frame": "6 months",
+      "groups": [
+        {
+          "id": "OG000",
+          "title": "Pediatric"
+        },
+        {
+          "id": "OG001",
+          "title": "Adult"
+        }
+      ],
+      "parameter_type_as_reported": "COUNT_OF_PARTICIPANTS",
+      "dispersion_type_as_reported": null,
+      "unit_as_reported": "Participants",
+      "denominators_as_reported": [
+        {
+          "units": "Participants",
+          "counts": [
+            {
+              "groupId": "OG000",
+              "value": "8"
+            },
+            {
+              "groupId": "OG001",
+              "value": "11"
+            }
+          ]
+        }
+      ],
+      "measurements_as_reported": [
+        {
+          "title": "Baseline",
+          "categories": [
+            {
+              "measurements": [
+                {
+                  "groupId": "OG000",
+                  "value": "0"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "6 months",
+          "categories": [
+            {
+              "measurements": [
+                {
+                  "groupId": "OG000",
+                  "value": "0"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "statistical_analyses_as_reported": []
+    },
+    {
+      "source_path": "resultsSection.outcomeMeasuresModule.outcomeMeasures[1]",
+      "type": "SECONDARY",
+      "title": "Changes in C-peptide Levels in Participants Assessed by the ELISA Assay",
+      "time_frame": "6 months",
+      "groups": [
+        {
+          "id": "OG000",
+          "title": "Pediatric"
+        },
+        {
+          "id": "OG001",
+          "title": "Adult"
+        }
+      ],
+      "parameter_type_as_reported": "MEAN",
+      "dispersion_type_as_reported": "Standard Deviation",
+      "unit_as_reported": "ng/mL",
+      "denominators_as_reported": [
+        {
+          "units": "Participants",
+          "counts": [
+            {
+              "groupId": "OG000",
+              "value": "8"
+            },
+            {
+              "groupId": "OG001",
+              "value": "11"
+            }
+          ]
+        }
+      ],
+      "measurements_as_reported": [
+        {
+          "title": "Baseline",
+          "categories": [
+            {
+              "measurements": [
+                {
+                  "groupId": "OG000",
+                  "value": "0.34",
+                  "spread": "0.07"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "0.19",
+                  "spread": "0.05"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "6 months",
+          "categories": [
+            {
+              "measurements": [
+                {
+                  "groupId": "OG000",
+                  "value": "0.47",
+                  "spread": "0.13"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "0.30",
+                  "spread": "0.09"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "statistical_analyses_as_reported": []
+    },
+    {
+      "source_path": "resultsSection.outcomeMeasuresModule.outcomeMeasures[2]",
+      "type": "SECONDARY",
+      "title": "Changes in Visual Functioning in Participants Assessed by Visual Functioning Questionnaire-25.",
+      "time_frame": "6 months",
+      "groups": [
+        {
+          "id": "OG000",
+          "title": "Pediatric"
+        },
+        {
+          "id": "OG001",
+          "title": "Adult"
+        }
+      ],
+      "parameter_type_as_reported": "MEAN",
+      "dispersion_type_as_reported": "Standard Error",
+      "unit_as_reported": "units on a scale",
+      "denominators_as_reported": [
+        {
+          "units": "Participants",
+          "counts": [
+            {
+              "groupId": "OG000",
+              "value": "8"
+            },
+            {
+              "groupId": "OG001",
+              "value": "11"
+            }
+          ]
+        }
+      ],
+      "measurements_as_reported": [
+        {
+          "title": "Baseline",
+          "categories": [
+            {
+              "measurements": [
+                {
+                  "groupId": "OG000",
+                  "value": "68",
+                  "spread": "2.3"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "74.3",
+                  "spread": "1.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "6 months",
+          "categories": [
+            {
+              "measurements": [
+                {
+                  "groupId": "OG000",
+                  "value": "70.5",
+                  "spread": "2.9"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "73.5",
+                  "spread": "2.4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "statistical_analyses_as_reported": []
+    },
+    {
+      "source_path": "resultsSection.outcomeMeasuresModule.outcomeMeasures[3]",
+      "type": "SECONDARY",
+      "title": "Changes in Best-corrected Visual Acuity in Participants Measured by LogMar Score",
+      "time_frame": "6 months",
+      "groups": [
+        {
+          "id": "OG000",
+          "title": "Pediatric"
+        },
+        {
+          "id": "OG001",
+          "title": "Adult"
+        }
+      ],
+      "parameter_type_as_reported": "MEAN",
+      "dispersion_type_as_reported": "Standard Error",
+      "unit_as_reported": "LogMAR",
+      "denominators_as_reported": [
+        {
+          "units": "Participants",
+          "counts": [
+            {
+              "groupId": "OG000",
+              "value": "8"
+            },
+            {
+              "groupId": "OG001",
+              "value": "10"
+            }
+          ]
+        }
+      ],
+      "measurements_as_reported": [
+        {
+          "title": "Baseline",
+          "categories": [
+            {
+              "measurements": [
+                {
+                  "groupId": "OG000",
+                  "value": "0.6",
+                  "spread": "0.2"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "0.8",
+                  "spread": "0.2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "6 months",
+          "categories": [
+            {
+              "measurements": [
+                {
+                  "groupId": "OG000",
+                  "value": "0.6",
+                  "spread": "0.2"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "0.9",
+                  "spread": "0.2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "statistical_analyses_as_reported": []
+    },
+    {
+      "source_path": "resultsSection.outcomeMeasuresModule.outcomeMeasures[4]",
+      "type": "SECONDARY",
+      "title": "Changes in Neurological Functions in Participants Assessed by the Wolfram Unified Rating Scale (WURS)",
+      "time_frame": "6 months",
+      "groups": [
+        {
+          "id": "OG000",
+          "title": "Pediatric"
+        },
+        {
+          "id": "OG001",
+          "title": "Adult"
+        }
+      ],
+      "parameter_type_as_reported": "MEAN",
+      "dispersion_type_as_reported": "Standard Error",
+      "unit_as_reported": "score on a scale",
+      "denominators_as_reported": [
+        {
+          "units": "Participants",
+          "counts": [
+            {
+              "groupId": "OG000",
+              "value": "8"
+            },
+            {
+              "groupId": "OG001",
+              "value": "11"
+            }
+          ]
+        }
+      ],
+      "measurements_as_reported": [
+        {
+          "title": "Baseline",
+          "categories": [
+            {
+              "measurements": [
+                {
+                  "groupId": "OG000",
+                  "value": "21.3",
+                  "spread": "6.4"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "20.5",
+                  "spread": "2.8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "6 months",
+          "categories": [
+            {
+              "measurements": [
+                {
+                  "groupId": "OG000",
+                  "value": "18.4",
+                  "spread": "5.7"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "18.6",
+                  "spread": "4.5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "statistical_analyses_as_reported": []
+    }
+  ],
+  "interpretation_limits": [
+    "Actual enrollment is 21. Started groups are 8 pediatric and 13 adult; completed groups are 8 and 11. The 2021 publication and this registry describe the same study.",
+    "Every posted outcome below has a six-month timeframe. Overall study completion in 2023 and optional extension language do not establish a publicly reported long-term treatment effect.",
+    "The C-peptide outcome has a generic Changes in C-peptide title. Its values resemble the publication delta-C-peptide values, but the exact endpoint mapping is not established here.",
+    "C-peptide denominator is 8 + 11 in the registry, while the publication subgroup counts sum to 15 with the remaining 4 missing the required mixed-meal data. Endpoint populations need reconciliation.",
+    "The C-peptide registry dispersion label is Standard Deviation. Other endpoint labels differ. Retain the source labels; do not convert to confidence intervals or pool outcomes before clarification.",
+    "Registry submission and source agreement are not independent expert review. No participant-level information is included.",
+    "Source population-description prose is omitted because it includes a participant code; aggregate endpoint denominators and source field paths are retained."
+  ]
+}

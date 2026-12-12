@@ -2,7 +2,15 @@
 
 Two usable, standard-library Python tools: a non-executing AST triage scanner for local Python source and a deterministic regression corpus for an owned path-containment fixture. Python 3.10+; no pip dependencies.
 
-This release contains **no claimed CVEs, no findings against an external repository, and no claimed upstream maintainer merges**. The toy example demonstrates how to provide a failing case and a narrow correction. External impact must be measured by real authorized reports and accepted patches.
+The track includes an owned security teaching fixture and a locally verified
+[Vite robustness contribution](contributions/vite-network-interfaces/README.md).
+The Vite packet contains a minimal patch, regression tests, before/after evidence,
+and a duplicate-work check. It is prepared and unsubmitted; it establishes no
+security vulnerability and no accepted upstream contribution. **No CVEs or
+maintainer-merged security patches are claimed.**
+
+The toy example demonstrates a failing case and a narrow correction. External
+impact is recorded only when the corresponding report or accepted patch exists.
 
 ## Scan a local repository
 

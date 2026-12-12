@@ -16,4 +16,5 @@ playwright-report/
 .wrangler/
 reports/
 *.log
+!tracks/03-upstream/contributions/vite-network-interfaces/evidence/*.log
 .DS_Store

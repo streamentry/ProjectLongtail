@@ -1,0 +1,20 @@
+{
+  "README.md": "101a4e2f4afbc0e3f8f75552a657e5e517cb92c53f36d1562b27c52384ee21a4",
+  "UPSTREAM_LICENSE.txt": "692057af3d664cbb79ac38293eb50aa3c4987f8182e2a440136e59e08f1b4a54",
+  "duplicate-check.md": "3ae94a270a6ce7a566a0d21269a4b6f2f5233959b2757a2781c30de0776dee72",
+  "evidence/after-build.log": "a6f10e883d35a6f1d2dbb72d7921068ff8cdc2204192e0d394ca5e2886cc6bfc",
+  "evidence/after-runtime.log": "0806a415998c2f5125f5095fdba26e01d7759fdc25d3312d0329b14e304c8f74",
+  "evidence/after-simulated-runtime.log": "1a352075e996976cbcc28fe8079603fc563e0a8a1483a26772768f9fbdcadc9b",
+  "evidence/after-utils-and-logger.log": "0a208b37bcd5af9fe7999a68f58104fdafac71bfaeec5581d369338c2c5f2186",
+  "evidence/after-utils.log": "744ead51c271343f71f6357d3b1a8c1ed0d24dc3885297b1f877d6ae404559ba",
+  "evidence/before-runtime.log": "7825011ee6b9745bec6ef93a8267cd6c1338dfb8c65891314f362b15900da7a0",
+  "evidence/before-utils.log": "2bb266dfc4e7c77ea7b7ba1a9ba2a80a6b0b78175a43c3ef23e207eb7a104c17",
+  "evidence/format.log": "8dda7054e142ffd75de77ab310ba13c647eaadfca5a1a7d26e982ae37cbb3f20",
+  "evidence/lint.log": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829",
+  "evidence/patch-apply.log": "9517c0e1e48eb81ce9d649a0854561ca293131d41e47195b7cb8d1e481b8c1c9",
+  "metadata.json": "5c5ae6f2bea5bfbd6f4d95dee83ebf7e8d7086caf9c70909eaccc2584328b79f",
+  "reproduce.mjs": "f4ed6500d4a2d99d9d990924c27aacfb2095064fc3745d55fc4547b22c1ae78a",
+  "source-check.json": "425511f962f69b81222c4b0634e1d28bdc33c6be0c6f6b9478c0bd6d06b744f7",
+  "upstream.patch": "2717654fb2e2c1f3c93d0a84e2ae55028a638bb7694330e91e9e0d4805b5c1e9",
+  "verification.json": "2317632998e29a7603ba870654963b9e40376b85b797ec7422ab6ec1dee36a6f"
+}

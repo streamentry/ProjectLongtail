@@ -39,7 +39,12 @@ try {
     ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
     args: ['--no-sandbox', '--disable-dev-shm-usage', `--remote-debugging-port=${debugPort}`, '--remote-debugging-address=127.0.0.1'],
   });
-  for (const [name, path] of [['home', ''], ['dossier', 'dossiers/cmt1a-ascorbic-acid-evidence-audit/'], ['pocketfield', 'field/']]) {
+  for (const [name, path] of [
+    ['home', ''],
+    ['dossier', 'dossiers/cmt1a-ascorbic-acid-evidence-audit/'],
+    ['wolfram-dossier', 'dossiers/wolfram-dantrolene-replication-audit/'],
+    ['pocketfield', 'field/'],
+  ]) {
     const result = await lighthouse(new URL(path, origin).href, {
       port: debugPort, output: ['html', 'json'], logLevel: 'error',
       onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],

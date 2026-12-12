@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "title": "Dantrolene in WFS1-related Wolfram syndrome: replication and futility audit",
+  "disease": {
+    "id": "WFS1-related-Wolfram-syndrome",
+    "name": "WFS1-related Wolfram syndrome"
+  },
+  "updated_at": "2026-12-12",
+  "is_fixture": false,
+  "candidates": [
+    {
+      "id": "dantrolene-sodium-oral",
+      "name": "Dantrolene sodium (oral Dantrium; existing repurposing hypothesis)",
+      "approval": {
+        "status": "approved",
+        "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=017443",
+        "checked_on": "2026-12-12",
+        "reviewer": "Project Longtail AI-assisted source extraction; no independent clinical review",
+        "approved_indication": "Oral Dantrium NDA 017443, original approval 1974-01-15. Current oral labeling includes chronic spasticity from upper motor neuron disorders, preoperative prevention or attenuation of malignant hyperthermia in susceptible patients, and prevention of recurrence after a malignant-hyperthermia crisis. Wolfram syndrome is not a labeled indication. This curator assertion concerns the oral product, not intravenous formulations, suitability for Wolfram syndrome, or a treatment recommendation. The current oral label has a boxed hepatotoxicity warning; see provenance.json."
+      },
+      "evidence": [
+        {
+          "study_id": "PMID:25422446",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/25422446/",
+          "title": "A calcium-dependent protease as a potential therapeutic target for Wolfram syndrome",
+          "accessed_at": "2026-12-12",
+          "model": "cell",
+          "direction": "supports",
+          "review_status": "pending",
+          "reviewer": "",
+          "mechanism": "Lu et al. (2014), DOI 10.1073/pnas.1421055111: dantrolene reduced stress-associated cell death in patient-derived neural progenitors; the proposed WFS1-loss/calcium/calpain pathway supplies a mechanistic hypothesis. The paper also reports a mouse-brain calpain biomarker result, not human functional rescue. The cell label represents this selected mechanistic evidence; the same paper is not counted again as an animal study.",
+          "target_id": "WFS1-calcium-calpain-pathway-hypothesis",
+          "limitations": "A limited set of disease models and experimentally stressed cells cannot establish benefit in people. The mouse biomarker is not a clinical outcome. Clinically plausible unbound exposure, reproducibility across independent human beta-cell lines, and preserved stimulus-coupled secretion have not been established by this audit. 'Supports' refers to a mechanistic premise, not therapeutic efficacy. Extraction awaits independent domain review."
+        },
+        {
+          "study_id": "PMID:34185708",
+          "source_url": "https://insight.jci.org/articles/view/145188",
+          "title": "A phase Ib/IIa clinical trial of dantrolene sodium in patients with Wolfram syndrome",
+          "accessed_at": "2026-12-12",
+          "model": "human_interventional",
+          "direction": "neutral",
+          "review_status": "pending",
+          "reviewer": "",
+          "mechanism": "Abreu et al. (2021), DOI 10.1172/jci.insight.145188, NCT02829268: open-label six-month safety/tolerability study; 22 screened, 21 qualified, 19 completed. Overall beta-cell, visual, and neurological outcomes did not demonstrate improvement. An exploratory baseline-C-peptide/change association does not identify a treatment-specific effect without a comparator. Registry results are the same cohort and are excluded from separate ranking.",
+          "target_id": "WFS1-calcium-calpain-pathway-hypothesis",
+          "limitations": "Safety was primary; efficacy outcomes were secondary. No randomized or untreated comparator. Four completers lacked measurements needed for the delta-C-peptide subgroup analysis because of high fasting glucose; reported subgroups sum to 15. Registry endpoint denominator and dispersion labels require reconciliation with the publication. Liver-enzyme elevations in two participants and self-reported weakness in four limit a blanket safety claim. 'Neutral' preserves an uncontrolled null result without asserting equivalence, efficacy, or harm. Extraction awaits independent domain review."
+        }
+      ]
+    }
+  ]
+}

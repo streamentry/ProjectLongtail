@@ -1,0 +1,45 @@
+{
+  "checkedOn": "2026-12-12",
+  "queries": [
+    {
+      "query": "repo:vitejs/vite uv_interface_addresses",
+      "type": "issue-search",
+      "results": []
+    },
+    {
+      "query": "repo:vitejs/vite \"networkInterfaces\" \"catch\"",
+      "type": "pull-request-search",
+      "results": []
+    },
+    {
+      "query": "repo:vitejs/vite \"resolveServerUrls\"",
+      "type": "pull-request-search",
+      "results": [
+        {
+          "url": "https://github.com/vitejs/vite/pull/22830",
+          "title": "feat(dev): label network URLs with their interface name",
+          "state": "closed",
+          "merged_at": "2026-07-17T07:01:24Z"
+        },
+        {
+          "url": "https://github.com/vitejs/vite/pull/20707",
+          "title": "feat(utils): support multiple certificates in resolveServerUrls",
+          "state": "closed",
+          "merged_at": "2025-10-22T08:06:42Z"
+        },
+        {
+          "url": "https://github.com/vitejs/vite/pull/20496",
+          "title": "fix(preview): set correct host for `resolvedUrls`",
+          "state": "closed",
+          "merged_at": "2025-07-29T10:30:15Z"
+        }
+      ]
+    }
+  ],
+  "relatedReport": {
+    "url": "https://github.com/vitejs/vite/pull/24024",
+    "title": "fix(css): resolve dev sourcemap sources against the served URL (fix #23195)",
+    "state": "open",
+    "observation": "The contributor reported the same sandbox network-interface error in the full unit suite on main and their unrelated CSS branch. The PR does not fix this function."
+  }
+}

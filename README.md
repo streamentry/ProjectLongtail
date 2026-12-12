@@ -13,13 +13,29 @@ software-security reproductions. The original project brief is preserved in
 | --- | --- | --- |
 | **01 · Offlabel** | PubMed and Open Targets retrieval, validated evidence intake, deterministic work-queue ranking, JSON/CSV/Markdown/graph exports | Research tooling. Scores are not treatment recommendations; synthetic examples are labeled. |
 | **02 · PocketField** | English/Vietnamese offline PWA for field notes and supplies; editing, search, completion, backups, safe imports and CSV exports | Browser-tested prototype. Real field adoption has not yet been demonstrated. |
-| **03 · Upstream** | Non-executing Python source triage and a local vulnerable/fixed path-containment reproduction | A local teaching fixture, not a claimed CVE or accepted upstream patch. |
+| **03 · Upstream** | Non-executing Python source triage, a local path-containment reproduction, and a prepared Vite robustness patch | The fixture is educational. The real upstream patch is unsubmitted and carries no accepted security-patch credit. |
 | **Publishing** | Astro site with validated collections, citations, datasets, social cards, sitemaps, structured data, crawler policies, and machine-readable indexes | Discoverability infrastructure, not a promise of ranking or AI citation. |
 
-The first research entry is a selected-trial CMT1A evidence audit. It preserves
-negative findings and leaves AI-assisted extraction pending independent review.
-See [the release status](docs/RELEASE_STATUS.md) for engineering verification
-and separately tracked external milestones.
+The research entries include a selected-trial CMT1A audit and a
+[Wolfram/dantrolene replication audit](apps/web/src/content/dossiers/wolfram-dantrolene-replication-audit.md).
+They preserve negative findings and leave AI-assisted extraction pending
+independent review. The Wolfram packet compares the paper and trial registry,
+flags unresolved differences, and provides a concrete question for an expert.
+
+**The project mission remains open.** See [mission status](docs/MISSION_STATUS.md)
+for the original impact criteria and evidence required to close them, and the
+[v0.1.0 release record](docs/RELEASE_STATUS.md) for the completed engineering
+foundation. The brief allows any one of three impact routes; repository activity
+does not automatically satisfy any of them.
+
+## Work ready for external feedback
+
+- [Wolfram/dantrolene review packet](tracks/01-offlabel/review-packets/wolfram-dantrolene/REVIEW_PACKET.md): source annotations, unresolved questions, and a bounded review request.
+- [PocketField field pilot](tracks/02-pocketfield/pilot/README.md): English/Vietnamese task scripts, blank observations, privacy boundaries, and continuation criteria.
+- [Upstream contribution work](tracks/03-upstream/README.md): reproducible local findings and the status of prepared contributions.
+
+Draft review requests are unsent. Pilot templates contain no field observations.
+Production deployment remains deferred.
 
 ## Run locally
 
@@ -59,6 +75,9 @@ python3 tracks/01-offlabel/offlabel.py rank data/offlabel/evidence.example.json 
 
 # Real selected historical trial annotations, pending independent review
 python3 tracks/01-offlabel/offlabel.py rank data/cmt1a/evidence.json --output reports/cmt1a
+
+# Candidate replication audit; pending evidence remains unscored
+python3 tracks/01-offlabel/offlabel.py rank data/wolfram-dantrolene/evidence.json --output reports/wolfram-dantrolene
 
 # Local vulnerable-versus-fixed path guard
 python3 tracks/03-upstream/reproduce.py

@@ -1,0 +1,126 @@
+diff --git a/packages/vite/src/node/__tests__/utils.spec.ts b/packages/vite/src/node/__tests__/utils.spec.ts
+index 8686ce4..4e54f12 100644
+--- a/packages/vite/src/node/__tests__/utils.spec.ts
++++ b/packages/vite/src/node/__tests__/utils.spec.ts
+@@ -1579,4 +1579,76 @@ describe('resolveServerUrls', () => {
+     expect(result.network).toStrictEqual(['http://10.0.0.5:3000/'])
+     expect(result.networkInterfaceNames).toStrictEqual([undefined])
+   })
++
++  for (const host of [undefined, '0.0.0.0', '::']) {
++    test(`keeps a local URL when interface enumeration fails for wildcard host ${host}`, () => {
++      const networkInterfacesSpy = vi
++        .spyOn(os, 'networkInterfaces')
++        .mockImplementation(() => {
++          throw new Error('uv_interface_addresses failed')
++        })
++      onTestFinished(() => networkInterfacesSpy.mockRestore())
++
++      const result = resolveServerUrls(
++        createMockServer(),
++        { https: true } as any,
++        { host, name: 'localhost' },
++        {},
++        { rawBase: '/app/' } as any,
++      )
++
++      expect(result).toStrictEqual({
++        local: ['https://localhost:3000/app/'],
++        network: [],
++        networkInterfaceNames: [],
++      })
++    })
++  }
++
++  for (const host of ['192.168.1.10', '2001:db8::1', 'example.com']) {
++    test(`keeps the explicit host URL when interface enumeration fails for ${host}`, () => {
++      const networkInterfacesSpy = vi
++        .spyOn(os, 'networkInterfaces')
++        .mockImplementation(() => {
++          throw new Error('uv_interface_addresses failed')
++        })
++      onTestFinished(() => networkInterfacesSpy.mockRestore())
++
++      const result = resolveServerUrls(
++        createMockServer(),
++        { https: false } as any,
++        { host, name: host },
++        {},
++        { rawBase: '/' } as any,
++      )
++      const hostname = host.includes(':') ? `[${host}]` : host
++
++      expect(result).toStrictEqual({
++        local: [],
++        network: [`http://${hostname}:3000/`],
++        networkInterfaceNames: [undefined],
++      })
++    })
++  }
++
++  test('does not enumerate interfaces for a loopback host', () => {
++    const networkInterfacesSpy = vi
++      .spyOn(os, 'networkInterfaces')
++      .mockImplementation(() => {
++        throw new Error('uv_interface_addresses failed')
++      })
++    onTestFinished(() => networkInterfacesSpy.mockRestore())
++    const { options, hostname, config } = createTestConfig()
++
++    const result = resolveServerUrls(
++      createMockServer(),
++      options,
++      hostname,
++      {},
++      config,
++    )
++
++    expect(result.local).toStrictEqual(['https://localhost:3000/'])
++    expect(networkInterfacesSpy).not.toHaveBeenCalled()
++  })
+ })
+diff --git a/packages/vite/src/node/utils.ts b/packages/vite/src/node/utils.ts
+index 8dc5f73..e5e3f42 100644
+--- a/packages/vite/src/node/utils.ts
++++ b/packages/vite/src/node/utils.ts
+@@ -1319,6 +1319,16 @@ export function resolveServerUrls(
+   const base =
+     config.rawBase === './' || config.rawBase === '' ? '/' : config.rawBase
+ 
++  let interfaces: ReturnType<typeof os.networkInterfaces> | undefined
++  if (hostname.host === undefined || !loopbackHosts.has(hostname.host)) {
++    try {
++      interfaces = os.networkInterfaces()
++    } catch {
++      // Interface enumeration can be restricted even after the server has
++      // started listening. Keep the known host URL without interface labels.
++    }
++  }
++
+   if (hostname.host !== undefined && !wildcardHosts.has(hostname.host)) {
+     let hostnameName = hostname.name
+     // ipv6 host
+@@ -1333,8 +1343,9 @@ export function resolveServerUrls(
+       // Look up the interface name for the explicit host IP
+       let interfaceName: string | undefined
+       if (hostname.host) {
+-        const interfaces = os.networkInterfaces()
+-        outer: for (const [name, nInterface] of Object.entries(interfaces)) {
++        outer: for (const [name, nInterface] of Object.entries(
++          interfaces ?? {},
++        )) {
+           for (const detail of nInterface ?? []) {
+             if (detail.address === hostname.host) {
+               interfaceName = name
+@@ -1345,8 +1356,10 @@ export function resolveServerUrls(
+       }
+       networkInterfaceNames.push(interfaceName)
+     }
++  } else if (interfaces === undefined) {
++    local.push(`${protocol}://${hostname.name}:${port}${base}`)
+   } else {
+-    Object.entries(os.networkInterfaces()).forEach(([name, nInterface]) => {
++    Object.entries(interfaces).forEach(([name, nInterface]) => {
+       ;(nInterface ?? [])
+         .filter((detail) => detail.address && detail.family === 'IPv4')
+         .forEach((detail) => {
