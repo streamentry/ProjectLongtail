@@ -24,7 +24,7 @@ only contains this project's name does not establish that result.
 
 | Outcome | Verified evidence recorded | Current state | Evidence needed to close it |
 | --- | --- | --- | --- |
-| Lab/foundation candidate review | No qualifying review artifact | Open | Dated review identifying a qualified reviewer and organization, dossier version, scope, corrections, and conclusion. |
+| Lab/foundation candidate review | [Request submission acknowledged](../tracks/01-offlabel/review-packets/wolfram-dantrolene/OUTREACH_LOG.md); no qualifying review artifact | Open | Dated review identifying a qualified reviewer and organization, dossier version, scope, corrections, and conclusion. |
 | Five accepted security patches | No qualifying upstream merges | Open | Five distinct maintainer-merged fixes with supported security impact, affected revision, regression test, and merge URL. |
 | 1,000 active offline users | No validated active-user count | Not measured | Defined active period, qualifying real use, privacy-preserving deduplication, exclusions, and inspectable aggregate evidence. |
 | Top-three discoverability | No reproducible ranking/citation observations | Not measured | Predeclared non-brand queries, engine/model, language/geography, dates, observed position or citation, and retained observations. |
@@ -37,12 +37,13 @@ read the repository. It states what this project can currently substantiate.
 
 | Prepared output | Concrete result | Next outside evidence |
 | --- | --- | --- |
-| [Wolfram/dantrolene review packet](../tracks/01-offlabel/review-packets/wolfram-dantrolene/REVIEW_PACKET.md) | FDA product provenance, two unique studies, aggregate registry comparison, explicit null findings, and a falsifiable exposure/function question. Endpoint mapping remains unresolved. | A qualified lab or foundation's dated critique; the request is still unsent. |
+| [Wolfram/dantrolene review packet](../tracks/01-offlabel/review-packets/wolfram-dantrolene/REVIEW_PACKET.md) | FDA product provenance, two unique studies, aggregate registry comparison, explicit null findings, and a falsifiable exposure/function question. Endpoint mapping remains unresolved. | A qualified lab or foundation's dated critique. The Snow Foundation's contact form acknowledged the authorized request on 2026-12-12; substantive review remains pending. |
 | [Vite robustness patch](../tracks/03-upstream/contributions/vite-network-interfaces/README.md) | Minimal change against a pinned real upstream revision; regression tests and a compiled local HTTP reproduction pass after the fix. | A contributor's personal review and authored submission, then maintainer feedback. This is not a security-patch milestone. |
 | [PocketField pilot pack](../tracks/02-pocketfield/pilot/README.md) | Bilingual tasks, blank consent-safe records, fixed continuation rules, and a tested local evaluator. | Five genuine field sessions and voluntary return observations after an authorized usable origin exists. |
 
-These artifacts are ready for inspection. None of the outside responses in this
-table has been obtained or simulated as a project outcome.
+These artifacts are ready for inspection. The form acknowledgment records
+submission only; none of the substantive outside evidence in this table has
+been obtained or simulated as a project outcome.
 
 ## What counts
 

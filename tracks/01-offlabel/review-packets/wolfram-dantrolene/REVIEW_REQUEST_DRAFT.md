@@ -1,22 +1,25 @@
-# Unsent review-request draft
+# Review-request message
 
-**State:** draft only; no message sent, no reviewer secured or review promised.
+**State:** submitted once with owner authorization on 2026-12-12. The website
+acknowledged submission; no reviewer is secured or substantive review promised.
+See the [submission record](OUTREACH_LOG.md). The filename is retained so existing
+links to the prepared draft continue to work.
 
 **Prepared:** 2026-12-12
 
 **Purpose:** request a narrow scientific critique, not endorsement or treatment advice.
 
-**Proposed routing recipient:** The Snow Foundation, through the Contact Us form
+**Routing recipient:** The Snow Foundation, through the Contact Us form
 on its [official website](https://thesnowfoundation.org/) (checked 2026-12-12).
 This is an organizational contact route, not a claim that a named scientific
-reviewer has agreed. See [review routes](REVIEW_ROUTES.md). The sender's name and
-reply address must be supplied and authorized before submission.
+reviewer has agreed. See [review routes](REVIEW_ROUTES.md). The owner supplied and
+authorized the sender name and reply address; those details are omitted here.
 
-## Draft subject
+## Submitted subject
 
 Request for critical review: a bounded dantrolene/WFS1 replication question
 
-## Draft message
+## Submitted message
 
 Hello Snow Foundation team,
 
@@ -50,18 +53,21 @@ Thank you for considering the request.
 
 Project Longtail
 
-## Before any authorized sending
+## Submission and follow-up
 
-Confirm that both repository links resolve to the reviewed, merged packet and
-that the owner approves this exact message, sender name, and reply address.
+The owner authorized the message above and supplied the form's contact details.
+Because the form has no subject field, the subject was placed before the body
+as a `Subject:` line. The [submission record](OUTREACH_LOG.md) pins the packet
+and source ledger available at the repository snapshot checked after sending.
+
 The foundation's form may route the request; it does not establish reviewer
 identity or expertise. Verify any responding reviewer's affiliation and scope
 through an official source. Prefer independent methods/pharmacology review, with a
 separate clarification request to the original investigators if appropriate.
 For a foundation, ask whether the unresolved question would change a real
 scientific decision and who is qualified to assess it. State the requested scope
-and any compensation openly. Do not imply prior relationships or use this draft
-to contact people automatically.
+and any compensation openly. Do not imply prior relationships. This completed
+submission does not authorize repeated messages or additional recipients.
 
 ## Review record template — intentionally empty
 
@@ -76,4 +82,4 @@ to contact people automatically.
 | Permission for public attribution | Not requested |
 | Public review artifact, if permitted | None |
 
-Original draft: CC BY 4.0. No external communication has occurred.
+Original request text: CC BY 4.0. Substantive review remains pending.
