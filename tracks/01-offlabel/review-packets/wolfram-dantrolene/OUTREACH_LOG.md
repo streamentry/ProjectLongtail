@@ -51,6 +51,8 @@ permission before publishing attribution or quotations. Do not fill the empty
 review record on a reviewer's behalf.
 
 No repeated outreach or additional recipient is authorized by this one
-submission. Production deployment remains deferred.
+submission. Deployment was deferred when this request was sent. The later
+[hosted release record](../../../../docs/HOSTED_RELEASE.md) tracks the published
+GitHub Pages site; it does not change the review status recorded here.
 
 Original record: CC BY 4.0; the quoted website acknowledgment retains its source rights.

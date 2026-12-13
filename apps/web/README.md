@@ -17,7 +17,7 @@ The production output is `apps/web/dist`. `npm run build` first copies the Pocke
 
 ## Deployment URLs
 
-`SITE_URL` must be the origin, such as `https://example.org`, without a path. `BASE_PATH` is the mount point, such as `/ProjectLongtail` or `/`. The default is the repository's potential GitHub Pages location, `https://streamentry.github.io/ProjectLongtail/`; this does not enable or publish a Pages site.
+`SITE_URL` must be the origin, such as `https://example.org`, without a path. `BASE_PATH` is the mount point, such as `/ProjectLongtail` or `/`. The default matches the active GitHub Pages site, `https://streamentry.github.io/ProjectLongtail/`. A local build does not publish; the repository's Pages workflow handles verified main-branch releases. See the [hosted release record](../../docs/HOSTED_RELEASE.md).
 
 All internal links, canonical URLs, social cards, JSON catalog records, dataset links, and generated discovery files derive from these two values. Rebuild when the canonical deployment URL changes. A `robots.txt` file under a subpath is not authoritative for the origin: the origin owner's root-level policy still controls crawlers.
 

@@ -1,10 +1,10 @@
-import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile, mkdir, writeFile, stat } from 'node:fs/promises';
 import { join, resolve, relative, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import lighthouse from 'lighthouse';
+import { auditPageWithRetry } from './lighthouse-reports.mjs';
 
 const root = fileURLToPath(new URL('../apps/web/dist/', import.meta.url));
 const reportDir = fileURLToPath(new URL('../.lighthouseci/', import.meta.url));
@@ -45,26 +45,15 @@ try {
     ['wolfram-dossier', 'dossiers/wolfram-dantrolene-replication-audit/'],
     ['pocketfield', 'field/'],
   ]) {
-    let result;
-    let scores;
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      result = await lighthouse(new URL(path, origin).href, {
+    const { scores, attempts } = await auditPageWithRetry({
+      name,
+      reportDir,
+      runAudit: () => lighthouse(new URL(path, origin).href, {
         port: debugPort, output: ['html', 'json'], logLevel: 'error',
         onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
-      });
-      assert.ok(result && !result.lhr.runtimeError, `${name}: Lighthouse did not complete`);
-      scores = Object.fromEntries(Object.entries(result.lhr.categories).map(([key, value]) => [key, value.score]));
-      if (scores.performance >= 0.95) break;
-      if (attempt < 2) console.log(`${name} retry after shared-runner perf jitter:`, scores.performance);
-    }
-    await writeFile(join(reportDir, `${name}.html`), result.report[0]);
-    await writeFile(join(reportDir, `${name}.json`), result.report[1]);
-    summaries.push({ page: name, ...scores });
-    console.log(name, scores);
-    assert.ok(scores.performance >= 0.95, `${name}: performance below 95`);
-    for (const category of ['accessibility', 'best-practices', 'seo']) {
-      assert.equal(scores[category], 1, `${name}: ${category} below 100`);
-    }
+      }),
+    });
+    summaries.push({ page: name, ...scores, attempts });
   }
   await writeFile(join(reportDir, 'summary.json'), JSON.stringify({ measurement: 'Local simulated-mobile Lighthouse lab run; not real-user Core Web Vitals.', scores: summaries }, null, 2));
 } finally {
