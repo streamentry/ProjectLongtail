@@ -12,34 +12,33 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
-env:
-  SITE_URL: https://streamentry.github.io
-  BASE_PATH: /ProjectLongtail
-
 jobs:
-  build:
+  web-quality:
+    if: github.repository == 'streamentry/ProjectLongtail' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci-web.yml
+
+  research-pipelines:
+    if: github.repository == 'streamentry/ProjectLongtail' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci-pipelines.yml
+
+  prepare-pages:
+    needs: [web-quality, research-pipelines]
     if: github.repository == 'streamentry/ProjectLongtail' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # Local reusable workflows verify this commit in this run. Do not rebuild it.
+      - name: Download the verified static site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run check
-      - run: node --test tests/unit/*.test.mjs tracks/02-pocketfield/tests/*.test.mjs
-      - run: npm run build
-      - run: npm run validate
+          name: longtail-static-site
+          path: site
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
-          path: apps/web/dist/
+          path: site
 
   deploy:
-    needs: build
+    needs: prepare-pages
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

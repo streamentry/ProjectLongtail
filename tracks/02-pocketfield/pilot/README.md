@@ -10,6 +10,12 @@ for this small pilot, not research-derived population estimates.
 
 ## Run the pilot
 
+**App / Ứng dụng:** <https://streamentry.github.io/ProjectLongtail/field/>
+
+Hosting is available. Preflight each actual device before recruiting or observing
+participants; the [release checks](../../../docs/HOSTED_RELEASE.md) are developer
+checks and do not fill participant slots.
+
 1. Read [English protocol](PROTOCOL.en.md) or [Quy trình tiếng Việt](PROTOCOL.vi.md).
 2. Print [consent and feedback](CONSENT_AND_FEEDBACK.md) and a
    [seven-day return card](RETURN_CARD.md) for each participant.
@@ -105,9 +111,10 @@ on the same day do not increase the count.
 
 The app currently requires HTTPS or localhost for its service worker, as enforced
 in [`setupOffline()`](../app/app.js). A laptop's plain HTTP LAN address is not a
-valid substitute for the phone's own localhost. An authorized HTTPS origin and a
-successful on-device preflight are prerequisites for phone observations. Deployment
-is still deferred; this pack does not claim that those prerequisites are satisfied.
+valid substitute for the phone's own localhost. The published GitHub Pages URL
+above supplies HTTPS. A successful offline-reopen and backup-restore preflight
+on each actual device remains a prerequisite for phone observations. A successful
+cloud-browser check does not establish that a participant's phone is ready.
 
 Review of the existing app found no demonstrated new pilot-blocking application
 bug. It already warns that data is local and unencrypted, offers backups, and

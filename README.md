@@ -7,6 +7,9 @@ reproducible evidence workflows, a bilingual offline field notebook, and local
 software-security reproductions. The original project brief is preserved in
 [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
 
+**Open:** [Research site](https://streamentry.github.io/ProjectLongtail/) ·
+[PocketField](https://streamentry.github.io/ProjectLongtail/field/)
+
 ## What is here
 
 | Track | Working deliverable | Evidence boundary |
@@ -37,7 +40,9 @@ does not automatically satisfy any of them.
 The Wolfram review request was submitted to The Snow Foundation on 2026-12-12;
 the [submission record](tracks/01-offlabel/review-packets/wolfram-dantrolene/OUTREACH_LOG.md)
 contains the website acknowledgment. Substantive review remains pending. Pilot
-templates contain no field observations. Production deployment remains deferred.
+templates contain no field observations. GitHub Pages is now published; the
+[hosted release record](docs/HOSTED_RELEASE.md) separates live checks from the
+external review and field-use evidence still needed.
 
 ## Run locally
 
@@ -96,6 +101,12 @@ and [Upstream](tracks/03-upstream/README.md) for scanner scope and disclosure ru
 
 ## Publish
 
+The repository owner enabled GitHub Pages in
+[PR #10](https://github.com/streamentry/ProjectLongtail/pull/10). The current site
+is <https://streamentry.github.io/ProjectLongtail/>. The Pages workflow calls the
+web and research quality workflows for the same commit, then publishes their
+verified static artifact after both pass. PR checks do not deploy.
+
 The site is static. Set its public origin and path **at build time**:
 
 ```sh
@@ -103,15 +114,13 @@ SITE_URL=https://your-domain.example BASE_PATH=/ npm run build
 SITE_URL=https://your-domain.example BASE_PATH=/ npm run validate
 ```
 
-The default origin/path is a GitHub Pages-shaped URL
-(`https://streamentry.github.io/ProjectLongtail/`) for a reproducible subpath
-build. **That default is configuration, not a claim that the site is deployed.**
-Set the actual domain before a production build.
+The default origin/path matches the active GitHub Pages release. For another
+host, set its actual domain before building. A local build does not publish it.
 
 Cloudflare Workers static assets are configured in `wrangler.toml`. Existing
 Cloudflare Pages projects can use the same `apps/web/dist` artifact. See the
 [deployment runbook](docs/DEPLOYMENT.md) for commands, verification, and rollback.
-No credentials or production account are included.
+Cloudflare and a custom domain remain future options; no credentials are included.
 
 ## Research publishing contract
 

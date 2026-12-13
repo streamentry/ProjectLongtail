@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "origin": "https://streamentry.github.io/ProjectLongtail/",
+  "deployment_workflow_commit": "5829c3a82b89e62b59e0ed3b0f808f0fbaf3c083",
+  "deployment_run": "https://github.com/streamentry/ProjectLongtail/actions/runs/48979444589",
+  "method": "Python standard-library HTTPS GETs; status, parsed HTML canonical/JSON-LD presence, catalog and sitemap consistency, dataset checksums, and direct comparisons to the repository files at the deployment commit. Four concurrent requests maximum.",
+  "passed": true,
+  "catalog_entries": 5,
+  "dataset_files_verified": 7,
+  "pocketfield_source_files_verified": 5,
+  "og_dimensions": [
+    1200,
+    630
+  ],
+  "canonical_checks": [
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/",
+      "canonical": "https://streamentry.github.io/ProjectLongtail/",
+      "json_ld_blocks": 1
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/library/",
+      "canonical": "https://streamentry.github.io/ProjectLongtail/library/",
+      "json_ld_blocks": 1
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/dossiers/cmt1a-ascorbic-acid-evidence-audit/",
+      "canonical": "https://streamentry.github.io/ProjectLongtail/dossiers/cmt1a-ascorbic-acid-evidence-audit/",
+      "json_ld_blocks": 2
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/dossiers/evidence-before-ranking/",
+      "canonical": "https://streamentry.github.io/ProjectLongtail/dossiers/evidence-before-ranking/",
+      "json_ld_blocks": 2
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/advisories/path-containment-reproduction/",
+      "canonical": "https://streamentry.github.io/ProjectLongtail/advisories/path-containment-reproduction/",
+      "json_ld_blocks": 2
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/tools/pocketfield-notes/",
+      "canonical": "https://streamentry.github.io/ProjectLongtail/tools/pocketfield-notes/",
+      "json_ld_blocks": 2
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/dossiers/wolfram-dantrolene-replication-audit/",
+      "canonical": "https://streamentry.github.io/ProjectLongtail/dossiers/wolfram-dantrolene-replication-audit/",
+      "json_ld_blocks": 2
+    }
+  ],
+  "responses": [
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 19501,
+      "sha256": "5e038a65c20f285f2533b07428cb20944c6e768e52c8a1d4b2a44586445ab0d7"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/advisories/path-containment-reproduction/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 16256,
+      "sha256": "225006762fbe6f9a8dc7eaeb325c367ec372122099036ed5e32dfaef936f32ba"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/api/index.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 17121,
+      "sha256": "fb162f193d66ddba5b08aad1fd33fe57961c40ae9c6f474335ea9d01dd2b2d38"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/data/cmt1a/evidence.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 2097,
+      "sha256": "6840f11edf743a586bb20b323e8baf216412cb15f094fb6ab9997b474c050560"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/data/cmt1a/trials.csv",
+      "status": 200,
+      "content_type": "text/csv; charset=utf-8",
+      "bytes": 451,
+      "sha256": "fff3ee059531d8446cc487825fdade80c26f58a2399e5c2c62ad7f532a26a99c"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/data/offlabel/evidence.example.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 3061,
+      "sha256": "ae51e701887f73b363089e0fd25d95d632aa35b389c020aa3fd42007f2f13a88"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/data/wolfram-dantrolene/evidence-summary.csv",
+      "status": 200,
+      "content_type": "text/csv; charset=utf-8",
+      "bytes": 5877,
+      "sha256": "b61042863ea5c52e39a7779c79e8c60b635e033c09be4443dc5f0bb4a21c36e3"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/data/wolfram-dantrolene/evidence.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 4335,
+      "sha256": "e64dc43f3141c7416479c238d244f3501e982d48521156cee892c3a6c9b67ec6"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/data/wolfram-dantrolene/provenance.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 8839,
+      "sha256": "feeccc5e75700caf1dc9e27a8e7d4c7d179fd36cb4ca01b617109289a50ae816"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/data/wolfram-dantrolene/registry-extract.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 13701,
+      "sha256": "7ed9b40958e8244df548dd04795760427ca13a8af410a8bc7cd1affd09800529"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/dossiers/cmt1a-ascorbic-acid-evidence-audit/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 20637,
+      "sha256": "5040a507f0e6eebd0f8f86768ac07ee173a86643053a2b589645dadfb352c6ec"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/dossiers/evidence-before-ranking/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 17376,
+      "sha256": "29edcfd7d7d39a2f419d4c640277a0fd4944bda3ee0c8f976f815ba4c3dd08e6"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/dossiers/wolfram-dantrolene-replication-audit/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 30145,
+      "sha256": "da20237a45e0a853d0cb953e72675e81f5033995cab2ca1f21ea0502cc3f62fc"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/field/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 15347,
+      "sha256": "0f085c056234e30941274e3c53846110591d203044844e80989abc15573107aa"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/field/app.js",
+      "status": 200,
+      "content_type": "application/javascript; charset=utf-8",
+      "bytes": 18285,
+      "sha256": "af740cedc11e91958162a3be320468bac0eeff12d5acd52821fe0d484782a0f2"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/field/manifest.webmanifest",
+      "status": 200,
+      "content_type": "application/manifest+json; charset=utf-8",
+      "bytes": 693,
+      "sha256": "95e2e8dd8a97842cedd1f17e533839a1baecce1c278bc7fc7ca54dd7bb2d69db"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/field/model.mjs",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 7005,
+      "sha256": "fbfd54ee959481ca6e26721633564821e65a9e1f6f2fa22a6b1db277f587bda5"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/field/service-worker.js",
+      "status": 200,
+      "content_type": "application/javascript; charset=utf-8",
+      "bytes": 1662,
+      "sha256": "40ccc5cf28a7c6c2685b68a9adf2928c02bfcac63cc51a4bc7bf778dabb0e4c6"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/field/strings.mjs",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 10892,
+      "sha256": "fd8279c2625a3818c76934bf7793e6177c12df7b35eaa013a8fa6c3bda7655ed"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/field/styles.css",
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "bytes": 15325,
+      "sha256": "42256184c336a3d06c02568ca6b8e3e42c1ef1979d4a263aadae65e38a74f034"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/library/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 15548,
+      "sha256": "b41b7c3b868c4d5ac23b95bf7e73483e18d76e7d57791b586baa5a55061ffab2"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/llms-full.txt",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 28121,
+      "sha256": "18493ea6a188e0795a368271864f8449a1c5f877f2f3c47926688a35053e1ed6"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/llms.txt",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 2417,
+      "sha256": "15781289d96877abbf409bbbf5e0cc3a32a282b0cc696b55b2a1e4c6b1d9c918"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/og/default.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 33463,
+      "sha256": "3f83252df0a74a96beee6842afef8ba903e9f0b51d5c2f1da6774da467599ece"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/release-check-missing-2026-12-13/",
+      "status": 404,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 6343,
+      "sha256": "ec0b9b9595aa0e5d60191b0a4795e90313de518034b45c4b1e37a98a21a5e935"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/sitemap-0.xml",
+      "status": 200,
+      "content_type": "application/xml",
+      "bytes": 1605,
+      "sha256": "452980e4f683d2069af1b6951c5b1d652879fb6fee89acd2a5613679d391b248"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/sitemap-index.xml",
+      "status": 200,
+      "content_type": "application/xml",
+      "bytes": 251,
+      "sha256": "25c055b1f9cad8342b9710e89e47a694c89aecdbccc6ab51338250a63160e88f"
+    },
+    {
+      "url": "https://streamentry.github.io/ProjectLongtail/tools/pocketfield-notes/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 15869,
+      "sha256": "345946b6809653f84634cd67a09cace318a8a3962dfe21dfd37dd039d332e175"
+    }
+  ],
+  "limits": [
+    "An HTTP check does not establish search indexing, external review, field usability, or active users.",
+    "JSON-LD presence and canonical values were checked here; full schema validation is covered by the recorded build checks.",
+    "No live network-off reopen, backup restore, or physical-phone session was performed by this HTTP check."
+  ]
+}

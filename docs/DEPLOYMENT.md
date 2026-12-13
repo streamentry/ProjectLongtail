@@ -1,5 +1,29 @@
 # Deployment and rollback
 
+## Current host: GitHub Pages
+
+The repository owner enabled publishing in
+[PR #10](https://github.com/streamentry/ProjectLongtail/pull/10).
+The site is <https://streamentry.github.io/ProjectLongtail/> and the app is
+<https://streamentry.github.io/ProjectLongtail/field/>. See the
+[hosted release record](HOSTED_RELEASE.md) for the deployed revision, live
+observations, and remaining device-specific acceptance limits.
+
+The [Pages workflow](../.github/workflows/pages.yml) runs on main pushes and
+manual dispatch from main. It calls the reusable Web quality and Research
+pipelines workflows at the same commit. Only after both succeed does it download
+the verified `longtail-static-site` artifact from that run, package it for Pages,
+and deploy. Pull-request verification remains separate and cannot publish.
+Publishing permissions are limited to the deployment job.
+
+Lighthouse keeps each attempt's HTML, JSON, and scores. A single performance
+retry retains the initial result and does not diagnose its cause. Accessibility,
+best-practices, and SEO failures cannot be retried into a passing release.
+Thresholds remain performance at least 95, with the other categories at 100.
+
+Cloudflare and custom-domain setup are future options, described below. This
+runbook does not claim that either has been configured or deployed.
+
 ## Build contract
 
 Use Node 24.24.0 and `npm ci`. `SITE_URL` is an HTTP(S) origin without a path,
@@ -54,9 +78,9 @@ SITE_URL=https://streamentry.github.io BASE_PATH=/ProjectLongtail npm run build
 SITE_URL=https://streamentry.github.io BASE_PATH=/ProjectLongtail npm run validate
 ```
 
-Upload `apps/web/dist` to the configured publishing source. Pages must be enabled
-separately by an account with settings access; this repository does not silently
-enable hosting.
+The existing Pages workflow publishes the verified artifact for this repository.
+For a different repository or account, Pages must be enabled separately by an
+account with settings access. Build variables alone do not enable hosting.
 
 `robots.txt` applies at an origin's root. A generated
 `/ProjectLongtail/robots.txt` is informational on a subpath host; crawlers do not

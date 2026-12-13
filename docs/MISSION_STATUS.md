@@ -1,6 +1,6 @@
 # Mission status
 
-Updated: **2026-12-12**. **Mission open; engineering foundation delivered.**
+Updated: **2026-12-13**. **Mission open; site published; external evidence pending.**
 
 This record uses the completion criteria in the
 [original brief](../PROJECT_BRIEF.md#15-success-metrics-first-12-months).
@@ -28,7 +28,7 @@ only contains this project's name does not establish that result.
 | Five accepted security patches | No qualifying upstream merges | Open | Five distinct maintainer-merged fixes with supported security impact, affected revision, regression test, and merge URL. |
 | 1,000 active offline users | No validated active-user count | Not measured | Defined active period, qualifying real use, privacy-preserving deduplication, exclusions, and inspectable aggregate evidence. |
 | Top-three discoverability | No reproducible ranking/citation observations | Not measured | Predeclared non-brand queries, engine/model, language/geography, dates, observed position or citation, and retained observations. |
-| Production deployment | Owner deferred deployment | Deferred | Authorized origin/host, deployed commit, live acceptance checks, and recorded URL. |
+| Production deployment | [GitHub Pages deployment and live checks](HOSTED_RELEASE.md) | Published | Repeat hosted acceptance after changes; perform device-specific offline and backup preflight before field sessions. |
 
 No qualifying evidence recorded is not a claim that nobody has used the code or
 read the repository. It states what this project can currently substantiate.
@@ -39,7 +39,7 @@ read the repository. It states what this project can currently substantiate.
 | --- | --- | --- |
 | [Wolfram/dantrolene review packet](../tracks/01-offlabel/review-packets/wolfram-dantrolene/REVIEW_PACKET.md) | FDA product provenance, two unique studies, aggregate registry comparison, explicit null findings, and a falsifiable exposure/function question. Endpoint mapping remains unresolved. | A qualified lab or foundation's dated critique. The Snow Foundation's contact form acknowledged the authorized request on 2026-12-12; substantive review remains pending. |
 | [Vite robustness patch](../tracks/03-upstream/contributions/vite-network-interfaces/README.md) | Minimal change against a pinned real upstream revision; regression tests and a compiled local HTTP reproduction pass after the fix. | A contributor's personal review and authored submission, then maintainer feedback. This is not a security-patch milestone. |
-| [PocketField pilot pack](../tracks/02-pocketfield/pilot/README.md) | Bilingual tasks, blank consent-safe records, fixed continuation rules, and a tested local evaluator. | Five genuine field sessions and voluntary return observations after an authorized usable origin exists. |
+| [PocketField pilot pack](../tracks/02-pocketfield/pilot/README.md) | Bilingual tasks, blank consent-safe records, fixed continuation rules, a tested local evaluator, and a live HTTPS app. | Five genuine field sessions after preflight on their actual devices, then voluntary return observations. Hosting is available; participants have not been observed. |
 
 These artifacts are ready for inspection. The form acknowledgment records
 submission only; none of the substantive outside evidence in this table has
@@ -77,8 +77,8 @@ Before launch, select the questions intended users actually ask and record exact
 query text, language, geography, and the measurement procedure. Keep unsuccessful
 observations as well as successes. Report organic rank separately from AI
 citations; model answers can vary between runs. Retain dates and page versions
-and repeat observations before describing visibility as stable. Production
-deployment remains deferred, so this is not a current release acceptance claim.
+and repeat observations before describing visibility as stable. The site is now
+published, but no ranking or citation observations establish this goal yet.
 
 ## Operating decision
 
@@ -92,8 +92,11 @@ change the research decision. If an upstream fix is already covered, contribute
 to that work rather than duplicate it. If the field pilot loses a record or
 exposes another person's data, stop expansion and reproduce and fix the failure.
 
-The owner authorized continued repository work and verified merges. Production
-deployment remains deferred. External submissions and outreach must stay within
+The owner authorized continued repository work and verified merges, and enabled
+GitHub Pages publishing through [PR #10](https://github.com/streamentry/ProjectLongtail/pull/10).
+The [hosted release record](HOSTED_RELEASE.md) supersedes the earlier deployment
+deferral for this GitHub Pages site; no Cloudflare launch or custom-domain change
+is recorded. External submissions and outreach must stay within
 explicit authorization and identify the actual artifact being submitted;
 preparing a draft never counts as sending it.
 
