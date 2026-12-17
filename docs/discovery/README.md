@@ -52,3 +52,19 @@ English guide at `/tools/pocketfield-notes/` and the proposed Vietnamese
 guide at `/vi/so-tay-thuc-dia/` for those two queries. Use the same matching
 rule and flag an unpublished guide as unavailable. Report secondary results
 separately so a guide cannot appear as a direct-app hit.
+
+## First observation
+
+The [December 18 results](2026-12-18.json) cover all six questions and
+retain the first three distinct URLs for each. No project URL appeared
+in those positions (0/6). W2 returned two variants of the same registry
+URL, so we retained its first instance and then the next distinct results.
+The Vietnamese guide was unavailable during this baseline.
+
+- [Question registration](https://github.com/streamentry/ProjectLongtail/commit/66b86f6443d0ab230c5fe101be9ad37a41c09273)
+- [Final procedure before measurement](https://github.com/streamentry/ProjectLongtail/commit/3cad27088ced6170ed3b68f64d3647b2f7d50357)
+- [Site deployment at measurement](https://github.com/streamentry/ProjectLongtail/actions/runs/50115485036)
+
+The six misses justify testing whether people can find a relevant entry
+point in their language. This single observation cannot explain the misses
+or measure the effect of changing a page.
