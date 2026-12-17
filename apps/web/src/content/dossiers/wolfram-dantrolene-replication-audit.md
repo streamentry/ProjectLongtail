@@ -2,7 +2,7 @@
 title: "Dantrolene in Wolfram syndrome: a replication and futility question"
 description: "An FDA-traceable audit of an existing Wolfram repurposing hypothesis, preserving null human results, reporting gaps, and a falsifiable next question."
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-18"
 authors:
   - name: Project Longtail
     url: https://github.com/streamentry/ProjectLongtail
@@ -75,16 +75,15 @@ limitations:
 
 ## The decision
 
-Does the existing dantrolene hypothesis in WFS1-related Wolfram syndrome merit
-further research? The
+Would resolving the gaps in this
 [review packet](https://github.com/streamentry/ProjectLongtail/blob/main/tracks/01-offlabel/review-packets/wolfram-dantrolene/REVIEW_PACKET.md)
-defines a translational question for independent critique, not clinical use.
+change a research decision?
+[Review one claim on GitHub](https://github.com/streamentry/ProjectLongtail/issues/new?template=wolfram-review.yml)
+using public evidence only.
 
-Dantrolene was selected for traceable regulatory, mechanistic, and human
-evidence, without claiming superiority. This extends the
-[CMT1A negative-trial audit](../cmt1a-ascorbic-acid-evidence-audit/)
-by examining potential overinterpretation of a plausible mechanism and an
-exploratory subgroup despite null overall human findings.
+We chose dantrolene for its traceable evidence. Like the
+[CMT1A audit](../cmt1a-ascorbic-acid-evidence-audit/), this review preserves
+null overall findings.
 
 ## Approval and liver risk
 
@@ -135,14 +134,14 @@ because fasting glucose was high. The study also reported two participants
 with elevated liver enzymes and four with self-reported weakness, without
 adverse-event discontinuations.
 
-More residual function could mean more capacity to benefit. Competing
-explanations include baseline prognosis, missingness, measurement variation,
-outcome-dependent classification, and chance. Shared arithmetic between a
-baseline value and a change score also warrants scrutiny.
+Our [Figure 2B check](https://github.com/streamentry/ProjectLongtail/blob/main/tracks/01-offlabel/review-packets/wolfram-dantrolene/FIGURE_2B.md)
+gives p ≈ 0.0071 assuming 15 pairs, ordinary R² and a standard two-sided
+simple regression with an intercept. Other assumptions fit 0.004. The
+analysis sample and model settings need confirmation.
 
-Without an untreated group, the association cannot establish a dantrolene-specific
-effect. Calling participants “responders” supplies no counterfactual; neither
-does stability in a generally progressive disease.
+Prognosis, missing data, selection by outcome, a shared baseline and chance
+could affect this association. Without a control group it cannot establish
+a drug-specific effect.
 
 ## Registry reconciliation
 
@@ -200,13 +199,10 @@ contradiction; its limiting results remain explicit. The cell study's `supports`
 label refers only to a mechanistic premise. The FDA-product field is a
 documented curator assertion with an AI-assisted extractor identified.
 
-Reproduction commands are in the review packet.
-
-The expected output retains one candidate and reports two pending studies,
-zero reviewed studies, and `scoring_status: not_scored`. A numeric zero therefore
-means unreviewed, not no evidence. Software validation and source checks do not
-constitute an independent clinical review. The Snow Foundation's contact form
-acknowledged the authorized review request on 2026-12-12; see the
+The packet's command returns one candidate, two pending studies, zero
+reviewed studies and `scoring_status: not_scored`. Zero reflects pending
+review. The Snow Foundation's form acknowledged the request on 2026-12-12.
+See the
 [submission record](https://github.com/streamentry/ProjectLongtail/blob/main/tracks/01-offlabel/review-packets/wolfram-dantrolene/OUTREACH_LOG.md).
-Substantive review remains pending, and no lab or foundation acceptance is
-claimed. Original annotations are CC BY 4.0, with source rights retained.
+Substantive review remains pending. Original annotations are CC BY 4.0.
+Sources retain their rights.
