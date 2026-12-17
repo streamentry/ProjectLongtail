@@ -40,3 +40,15 @@ first three distinct cited sources in order and the claim each supports.
 Retain the original public result or a redacted capture. Report each query
 and channel separately. Repeat a hit on a different day before describing
 it as stable. A retrieved link alone does not count as a citation.
+
+## Vietnamese entry points
+
+Before collecting results we checked the published source. The project
+[excludes the app shell from its sitemap](../../apps/web/astro.config.mjs)
+and [disallows that path in its own crawler file](../../apps/web/src/pages/robots.txt.ts).
+The latter only governs a host if served at the origin root. Retain the
+original F2 and F3 direct-app targets. Separately track the existing
+English guide at `/tools/pocketfield-notes/` and the proposed Vietnamese
+guide at `/vi/so-tay-thuc-dia/` for those two queries. Use the same matching
+rule and flag an unpublished guide as unavailable. Report secondary results
+separately so a guide cannot appear as a direct-app hit.
