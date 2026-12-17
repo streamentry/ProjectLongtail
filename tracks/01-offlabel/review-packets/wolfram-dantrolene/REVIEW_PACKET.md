@@ -12,6 +12,14 @@ a clinical trial methodologist, and a patient-foundation scientific reviewer.
 **Requested decision:** correct, reject, or narrow the proposed replication
 question before committing laboratory or patient-community resources.
 
+**For reviewers · 2026-12-18.** A judgment on one point is enough. Would
+resolving the [Figure 2B calculation](FIGURE_2B.md) or the exposure question
+in section 5 change your research priorities? Give one reason or correction
+in a [public review](https://github.com/streamentry/ProjectLongtail/issues/new?template=wolfram-review.yml)
+or reply privately to the original invitation. Please omit patient data.
+The [original packet](https://github.com/streamentry/ProjectLongtail/blob/b0f9025f5738c9af1e698bbad345fa503d58b63b/tracks/01-offlabel/review-packets/wolfram-dantrolene/REVIEW_PACKET.md)
+predates this methods note.
+
 ## Decision in one paragraph
 
 Do not treat the published responder signal as evidence of a treatment-responsive
@@ -206,8 +214,9 @@ permission. No such response exists at the time of this packet.
 
 ## 7. Reviewer worksheet
 
-Record a judgment for each item as **supported / needs correction / unresolved**,
-with a source or reason. Do not fill this worksheet on a reviewer's behalf.
+Choose the items within your expertise. Mark each one you address as
+**supported / needs correction / unresolved**, with a source or reason.
+Do not fill this worksheet on a reviewer's behalf.
 
 - Are the FDA product, formulation, current label, and unapproved Wolfram
   indication accurately distinguished?

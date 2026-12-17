@@ -1,0 +1,60 @@
+name: Wolfram dossier review
+description: Review one claim or decision in the dantrolene audit using public evidence.
+title: "Wolfram dossier review — "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is a public GitHub issue.** One reasoned correction or decision is enough.
+        Review the [dossier](https://streamentry.github.io/ProjectLongtail/dossiers/wolfram-dantrolene-replication-audit/),
+        [research question](https://github.com/streamentry/ProjectLongtail/blob/main/tracks/01-offlabel/review-packets/wolfram-dantrolene/REVIEW_PACKET.md)
+        or [Figure 2B calculation](https://github.com/streamentry/ProjectLongtail/blob/main/tracks/01-offlabel/review-packets/wolfram-dantrolene/FIGURE_2B.md).
+        Use public sources only. For a private response, reply to the original invitation.
+        Please omit patient information, private correspondence, contact details and unpublished records.
+  - type: input
+    id: version
+    attributes:
+      label: Material reviewed and version
+      description: Give the section and date shown, commit link or document version you actually reviewed.
+      placeholder: "For example, Figure 2B methods note, 2026-12-18"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Review capacity and relevant interests
+      description: |
+        Give your area of expertise, role and relevant relationships to the studies or sponsors.
+        If reviewing for a lab or foundation, link a public affiliation page and state whether you speak for it.
+        Personal contributions are welcome.
+    validations:
+      required: true
+  - type: dropdown
+    id: decision
+    attributes:
+      label: What should happen to the proposed research?
+      options:
+        - Continue
+        - Narrow the question
+        - Pause for clarification
+        - Stop
+        - Correction only or outside my scope
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Reason or correction
+      description: Which claim or assumption matters, what supports your judgment, and what would change it? Link the source or give the reasoning.
+    validations:
+      required: true
+  - type: dropdown
+    id: attribution
+    attributes:
+      label: May Project Longtail credit you outside this issue?
+      description: Your account and text will be visible on GitHub either way. Quoting or implying institutional endorsement requires separate permission.
+      options:
+        - "No additional attribution"
+        - "Yes, credit my public profile and link this issue"
+    validations:
+      required: true
