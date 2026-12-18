@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-18",
+  "time_local": "00:37",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "protocol_commit": "3cad27088ced6170ed3b68f64d3647b2f7d50357",
+  "site_commit": "c32c1c0ea96aae2eadf55ec2c0c1df45e86ad77b",
+  "site_deployment": "https://github.com/streamentry/ProjectLongtail/actions/runs/50115485036",
+  "service": "ChatGPT web search",
+  "mode": "system1_search_query",
+  "response_length": "medium",
+  "geography": null,
+  "metric": "retrieval_only",
+  "notes": "One request per exact query. The first three distinct URLs are retained in order after deduplication by host and path. Null position means absent from these three. Country selection and the underlying engine were unavailable. No organic positions or generated answer citations were measured.",
+  "observations": [
+    {
+      "id": "W1",
+      "returned_urls": [
+        "https://submit.jci.org/articles/view/145188",
+        "https://insight.jci.org/articles/view/145188",
+        "https://diabetesjournals.org/diabetes/article/68/Supplement_1/85-LB/58021/85-LB-A-Phase-1b-2-Clinical-Trial-of-Dantrolene"
+      ],
+      "target_position": null,
+      "other_project_urls": []
+    },
+    {
+      "id": "W2",
+      "returned_urls": [
+        "https://clinicaltrials.gov/study/NCT02829268?rank=2&term=dantrolene",
+        "https://www.medrxiv.org/content/10.1101/2020.10.07.20208694v1",
+        "https://pubmed.ncbi.nlm.nih.gov/34185708/"
+      ],
+      "target_position": null,
+      "other_project_urls": []
+    },
+    {
+      "id": "C1",
+      "returned_urls": [
+        "https://www.cochrane.org/evidence/CD011952_vitamin-c-charcot-marie-tooth-cmt-disease-hereditary-motor-and-sensory-neuropathy",
+        "https://pubmed.ncbi.nlm.nih.gov/26662471/",
+        "https://pubmed.ncbi.nlm.nih.gov/19818690/"
+      ],
+      "target_position": null,
+      "other_project_urls": []
+    },
+    {
+      "id": "F1",
+      "returned_urls": [
+        "https://fieldapp.org/",
+        "https://apps.apple.com/vn/app/fieldapp-notebook/id6753550214",
+        "https://naturanote.app/"
+      ],
+      "target_position": null,
+      "other_project_urls": []
+    },
+    {
+      "id": "F2",
+      "returned_urls": [
+        "https://apps.apple.com/do/app/vn-geopdf/id6785536787",
+        "https://apps.apple.com/vn/app/s%E1%BB%91-h%C3%B3a-th%E1%BB%B1c-%C4%91%E1%BB%8Ba/id6815056010",
+        "https://apps.apple.com/vn/app/%C4%91%E1%BB%8Ba-b%C3%A0n-s%E1%BB%91/id6761305359"
+      ],
+      "target_position": null,
+      "other_project_urls": [],
+      "english_guide_position": null,
+      "vietnamese_guide_status": "not_yet_published"
+    },
+    {
+      "id": "F3",
+      "returned_urls": [
+        "https://hotpancake.com/vi/notepadd/",
+        "https://apps.apple.com/vn/app/benone-kho-h%C3%A0ng/id6822271148",
+        "https://depotakipprogrami.com/vi/mobil-uygulama/"
+      ],
+      "target_position": null,
+      "other_project_urls": [],
+      "english_guide_position": null,
+      "vietnamese_guide_status": "not_yet_published"
+    }
+  ]
+}

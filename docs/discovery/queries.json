@@ -1,0 +1,44 @@
+[
+  {
+    "id": "W1",
+    "language": "en",
+    "market": "US",
+    "query": "Wolfram syndrome dantrolene trial C-peptide responder analysis",
+    "target": "/dossiers/wolfram-dantrolene-replication-audit/"
+  },
+  {
+    "id": "W2",
+    "language": "en",
+    "market": "US",
+    "query": "NCT02829268 C-peptide results compared with publication",
+    "target": "/dossiers/wolfram-dantrolene-replication-audit/"
+  },
+  {
+    "id": "C1",
+    "language": "en",
+    "market": "US",
+    "query": "CMT1A ascorbic acid randomized trials evidence summary",
+    "target": "/dossiers/cmt1a-ascorbic-acid-evidence-audit/"
+  },
+  {
+    "id": "F1",
+    "language": "en",
+    "market": "US",
+    "query": "offline field notes checklist app without an account",
+    "target": "/tools/pocketfield-notes/"
+  },
+  {
+    "id": "F2",
+    "language": "vi",
+    "market": "VN",
+    "query": "ứng dụng ghi chép thực địa ngoại tuyến tiếng Việt",
+    "target": "/field/"
+  },
+  {
+    "id": "F3",
+    "language": "vi",
+    "market": "VN",
+    "query": "sổ tay ghi chú và kiểm tra vật tư không cần mạng",
+    "target": "/field/"
+  }
+]
