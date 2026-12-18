@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/ui/Icon.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import { absolute, path, repository, siteName } from '../../utils/site';
+import { fieldGuides, viFieldGuide as guide } from '../../utils/pocketfield';
+
+const schema = {
+  '@context': 'https://schema.org', '@type': 'TechArticle',
+  headline: guide.title, description: guide.description, inLanguage: 'vi',
+  url: absolute(fieldGuides.vi), datePublished: '2026-12-18', dateModified: guide.updated,
+  author: { '@type': 'Organization', name: siteName, '@id': `${absolute()}#organization` },
+  about: { '@id': `${absolute(fieldGuides.en)}#work` },
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+};
+---
+<BaseLayout lang="vi" title={guide.title} description={guide.description} image="/og/vi/so-tay-thuc-dia.png" article>
+  <JsonLd slot="head" data={schema} />
+  <header slot="header" class="site-header">
+    <div class="container guide-bar">
+      <a href={path('/')} class="brand" aria-label="Trang chủ Project Longtail">
+        <Icon name="layers" size={26} />
+        <span>project<span class="brand-name">longtail<span class="brand-dot">.</span></span></span>
+      </a>
+      <a class="text-link" href={path(fieldGuides.en)} lang="en" hreflang="en">English guide</a>
+    </div>
+  </header>
+  <article class="container guide">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">PocketField &nbsp; / &nbsp; Bản thử nghiệm</p>
+        <h1>Sổ tay thực địa ngoại tuyến</h1>
+        <p class="lede">{guide.description}</p>
+        <a class="button" href={path(guide.launch)}><Icon name="smartphone" size={20} /> Mở sổ tay</a>
+      </div>
+      <div class="example">
+        <h2 class="eyebrow">Ví dụ &nbsp; / &nbsp; Vật dụng</h2>
+        <ul>
+          <li><Icon name="check" size={20} /> Nước uống <strong>6 chai</strong></li>
+          <li><Icon name="check" size={20} /> Áo mưa <strong>3 bộ</strong></li>
+          <li><Icon name="clock" size={20} /> Đèn pin <strong>2 chiếc</strong></li>
+        </ul>
+        <p class="small-text">Còn thiếu 2 chiếc đèn pin.</p>
+      </div>
+    </div>
+    <ol class="track-grid">
+      {guide.steps.map((step, i) => (
+        <li>
+          <span class="eyebrow"><Icon name={step.icon} size={18} /> Bước {i + 1}</span>
+          <h2>{step.title}</h2>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+    <section class="notes">
+      <h2><Icon name="shield" size={20} /> Sao lưu và bảo mật</h2>
+      <p>{guide.privacy}</p>
+      <details><summary>Sao lưu và khôi phục bằng JSON</summary><p>{guide.backup}</p></details>
+      <details><summary>Giới hạn của sổ tay</summary><p>{guide.limits}</p></details>
+    </section>
+  </article>
+  <footer slot="footer" class="site-footer">
+    <div class="container guide-bar">
+      <a href={`${repository}/tree/main/tracks/02-pocketfield`}>Mã nguồn</a>
+      <a href="https://creativecommons.org/licenses/by/4.0/">Hướng dẫn · CC BY 4.0</a>
+    </div>
+  </footer>
+</BaseLayout>
+<style>
+  .guide-bar, .example li, .guide .eyebrow, .notes h2 { display: flex; align-items: center; gap: .65rem; }
+  .guide-bar { justify-content: space-between; flex-wrap: wrap; padding-block: 1.3rem; }
+  .guide { max-width: 1060px; padding-block: clamp(2rem, 6vw, 4.75rem); }
+  .intro { display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); }
+  .guide h1 { max-width: 14ch; font-size: clamp(2.65rem, 5.5vw, 4.65rem); line-height: 1.13; text-wrap: balance; }
+  .guide h2 { font: 700 1.15rem/1.45 Arial, sans-serif; letter-spacing: -.015em; margin: .8rem 0 .5rem; }
+  .guide .eyebrow { font-size: .73rem; letter-spacing: .09em; margin: 0 0 .75rem; }
+  .guide .button { font-size: 1rem; gap: .7rem; }
+  .example { background: var(--sand); border: 1px solid #dfd3b8; padding: 1.8rem; }
+  .example ul, .track-grid { list-style: none; margin: 0; padding: 0; }
+  .example li { padding: .9rem 0; border-bottom: 1px solid #d3c9b2; }
+  .example strong { margin-left: auto; }
+  .example p { margin: 1rem 0 0; }
+  .track-grid { margin-block: clamp(2rem, 5vw, 4rem); gap: 2rem; }
+  .track-grid li { border-top: 2px solid var(--ink); padding-top: 1rem; }
+  .track-grid p, .notes p { margin: 0; font-size: .98rem; max-width: 72ch; }
+  .notes { padding: clamp(1rem, 4vw, 2rem); background: var(--sage); }
+  .notes h2 { margin-top: 0; }
+  .notes > p { margin-bottom: 1rem; }
+  details { border-top: 1px solid #bdcbb4; }
+  details p { padding-bottom: 1rem; }
+  summary { padding-block: .8rem; font-weight: bold; cursor: pointer; }
+  .site-footer { padding: 0; font-size: .85rem; }
+  @media (max-width: 760px) {
+    .intro { grid-template-columns: 1fr; }
+    .example { display: none; }
+    .guide .button { width: 100%; }
+    .guide .lede { font-size: 1rem; }
+    .track-grid { gap: 1.4rem; }
+  }
+  @media print { .intro { display: block; } .example, .guide .button { display: none; } }
+</style>

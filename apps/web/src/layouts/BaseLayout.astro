@@ -5,15 +5,16 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import { siteSchema } from '../utils/schema';
 import '../styles/global.css';
-interface Props { title?: string; description?: string; image?: string; article?: boolean; noindex?: boolean; canonicalPath?: string }
+interface Props { title?: string; description?: string; image?: string; article?: boolean; noindex?: boolean; canonicalPath?: string; lang?: 'en' | 'vi' }
+const { lang = 'en', ...head } = Astro.props;
 ---
 <!doctype html>
-<html lang="en">
-  <head><BaseHead {...Astro.props} /><JsonLd data={siteSchema()} /><slot name="head" /></head>
+<html lang={lang}>
+  <head><BaseHead {...head} /><JsonLd data={siteSchema()} /><slot name="head" /></head>
   <body>
-    <a href="#main" class="skip-link">Skip to content</a>
-    <Header />
+    <a href="#main" class="skip-link">{lang === 'vi' ? 'Đến nội dung chính' : 'Skip to content'}</a>
+    <slot name="header"><Header /></slot>
     <main id="main"><slot /></main>
-    <Footer />
+    <slot name="footer"><Footer /></slot>
   </body>
 </html>

@@ -44,6 +44,7 @@ try {
     ['dossier', 'dossiers/cmt1a-ascorbic-acid-evidence-audit/'],
     ['wolfram-dossier', 'dossiers/wolfram-dantrolene-replication-audit/'],
     ['pocketfield', 'field/'],
+    ['pocketfield-vi-guide', 'vi/so-tay-thuc-dia/'],
   ]) {
     const { scores, attempts } = await auditPageWithRetry({
       name,

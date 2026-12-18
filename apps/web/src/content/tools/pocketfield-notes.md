@@ -1,8 +1,8 @@
 ---
-title: "PocketField: a notebook beyond the network"
-description: "An English and Vietnamese field notebook with local storage, checklists, search, portable backups, and offline use after the first load."
+title: "PocketField — Offline field notes and supply checklists"
+description: "Keep notes and track supplies in English or Vietnamese without an account. Set up offline access and learn how to back up your fieldbook."
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-18"
 authors:
   - name: Project Longtail
 summary:
@@ -10,7 +10,7 @@ summary:
   - "After its first successful online load, its service worker caches the app for offline use on supported browsers."
   - "JSON backups support transfer between devices; no account, model API, or cloud database is required."
 status: working-prototype
-tags: [offline, Vietnamese, fieldwork, local-first]
+tags: [offline, Vietnamese, fieldwork, local-first, "sổ tay thực địa", "ghi chú ngoại tuyến", "vật dụng"]
 version: "0.1.0"
 languages: [en, vi]
 offline: true
@@ -27,29 +27,19 @@ limitations:
   - "Automated browser checks are not a substitute for field testing with intended users."
 ---
 
-## Designed for a small, real task
-
-A field visit should not depend on a login screen or a stable signal. PocketField is a simple place to capture observations and track supplies. Open it while connected, confirm that offline preparation has completed, and then carry on without a network.
-
 ## Start a visit
 
-1. Open the app using the **Launch tool** link.
-2. Choose English or Tiếng Việt.
-3. Add a note or a checklist item.
-4. Search and filter your entries as the visit progresses.
-5. Export a JSON backup before changing devices or clearing browser data.
+1. Select **Open PocketField** while online. Wait for **Offline ready** and bookmark the fieldbook.
+2. Choose **Note** or **Supply**. Try adding six bottles of water and select **Save**.
+3. Disconnect, reopen the fieldbook and search for the item. Check it off and use **To collect** to see what's missing.
 
 The app does not send your entries to Project Longtail. Its code and assets are downloaded from the site; the notes themselves stay in your browser. An exported file leaves that boundary, so choose where you store or share it.
 
 ## Backup and transfer
 
-JSON is the round-trip format: export it from one browser and import it into another. Import validates records before changing stored data. CSV is a readable table for spreadsheets, not the full restoration format. Spreadsheet formula prefixes are escaped in the export.
+Under **Backups**, choose **Back up JSON**. In a second browser choose **Import JSON**, check the counts, then confirm the merge. Verify the restored entries before clearing the original browser. Use CSV for spreadsheets. Only JSON restores the fieldbook.
 
-Offline operation and durable storage are separate properties. A cached app can open while the browser's saved records have been cleared. Keep backups and verify that a restored file contains the expected entries.
-
-## Verify before relying on it
-
-Create a small test note, export a backup, reload with the network disabled, and check that the note remains editable. Then restore the backup in a second browser profile. This provides direct evidence for your device and browser, including private-browsing or storage restrictions.
+The fieldbook holds up to 1,000 entries or 2 MB. A cached app can open even if the browser has cleared its records. Test offline editing and backup recovery on your own device before relying on it.
 
 ## Methodology and limitations
 

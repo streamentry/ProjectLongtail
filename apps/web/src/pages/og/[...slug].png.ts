@@ -3,8 +3,10 @@ import { Resvg } from '@resvg/resvg-js';
 import { resolve } from 'node:path';
 import { entries } from '../../utils/content';
 import { tracks, dateLabel } from '../../utils/site';
+import { viFieldGuide } from '../../utils/pocketfield';
 
 export const getStaticPaths: GetStaticPaths = async () => [
+  { params: { slug: 'vi/so-tay-thuc-dia' }, props: { title: viFieldGuide.title, track: 'Hướng dẫn tiếng Việt', date: viFieldGuide.updated } },
   { params: { slug: 'default' }, props: { title: 'Small problems. Serious work.', track: 'An independent, open lab', date: 'Research / Tools / Open source' } },
   ...(await entries()).map((entry) => ({ params: { slug: `${entry.collection}/${entry.id}` }, props: { title: entry.data.title, track: tracks[entry.collection].name, date: dateLabel(entry.data.updated) } })),
 ];

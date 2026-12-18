@@ -1,5 +1,14 @@
 ---
 import TrackLayout from '../../layouts/TrackLayout.astro';
 import { path } from '../../utils/site';
+import { fieldGuides } from '../../utils/pocketfield';
+import Icon from '../../components/ui/Icon.astro';
 ---
-<TrackLayout category="tools"><h2>Useful when the connection is not</h2><p>PocketField keeps field notes and checklists on the device. Open the tool online once to prepare its offline cache, and export a backup before switching devices or clearing browser storage.</p><a class="button" href={path('/field/')}>Open PocketField <svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a></TrackLayout>
+<TrackLayout category="tools">
+  <h2>Start a fieldbook</h2>
+  <p>Open PocketField while online. Wait for <strong>Offline ready</strong> and keep a JSON backup.</p>
+  <div class="tool-actions">
+    <a class="button" href={path('/field/')}><Icon name="smartphone" /> Open PocketField</a>
+    <a lang="vi" hreflang="vi" href={path(fieldGuides.vi)}>Hướng dẫn tiếng Việt</a>
+  </div>
+</TrackLayout>

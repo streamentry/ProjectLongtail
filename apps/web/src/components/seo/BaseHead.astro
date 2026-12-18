@@ -1,9 +1,11 @@
 ---
 import { absolute, path, siteName, siteDescription } from '../../utils/site';
+import { fieldGuides } from '../../utils/pocketfield';
 interface Props { title?: string; description?: string; image?: string; article?: boolean; noindex?: boolean; canonicalPath?: string }
 const { title, description = siteDescription, image = '/og/default.png', article = false, noindex = false, canonicalPath } = Astro.props;
 const fullTitle = title ? `${title} — ${siteName}` : `${siteName} — Useful work for overlooked problems`;
 const canonical = new URL(canonicalPath || Astro.url.pathname, import.meta.env.SITE).href;
+const isFieldGuide = Object.values(fieldGuides).some((guide) => absolute(guide) === canonical);
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,6 +13,8 @@ const canonical = new URL(canonicalPath || Astro.url.pathname, import.meta.env.S
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+{isFieldGuide && Object.entries(fieldGuides).map(([language, guide]) =>
+  <link rel="alternate" hreflang={language} href={absolute(guide)} />)}
 <link rel="icon" type="image/svg+xml" href={path('/favicon.svg')} />
 <link rel="sitemap" href={path('/sitemap-index.xml')} />
 <link rel="alternate" type="application/json" href={path('/api/index.json')} title="Project Longtail catalog" />
