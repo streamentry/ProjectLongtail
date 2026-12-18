@@ -9,6 +9,7 @@ const root = fileURLToPath(new URL('../apps/web/dist/', import.meta.url));
 const origin = new URL(process.env.SITE_URL || 'https://streamentry.github.io').origin;
 const base = `/${(process.env.BASE_PATH ?? '/ProjectLongtail').replace(/^\/+|\/+$/g, '')}`.replace(/\/$/, '');
 const home = `${origin}${base}/`;
+const guides = { en: `${home}tools/pocketfield-notes/`, vi: `${home}vi/so-tay-thuc-dia/` };
 const checked = [];
 
 async function filesIn(dir) {
@@ -41,7 +42,16 @@ for (const file of files.filter((f) => f.endsWith('.html') && !relative(root, f)
   assert.ok(canonical, `${name}: missing canonical`);
   assert.ok(canonical.startsWith(home), `${name}: incorrect canonical ${canonical}`);
   assert.equal($('h1').length, 1, `${name}: expected one h1`);
-  assert.equal($('html').attr('lang'), 'en', `${name}: language`);
+  const language = name === 'vi/so-tay-thuc-dia/index.html' ? 'vi' : 'en';
+  assert.equal($('html').attr('lang'), language, `${name}: language`);
+  if (language === 'vi' || name === 'tools/pocketfield-notes/index.html') {
+    assert.equal(canonical, guides[language], `${name}: guide canonical`);
+    for (const [lang, href] of Object.entries(guides)) {
+      const alternate = $(`link[rel="alternate"][hreflang="${lang}"]`);
+      assert.equal(alternate.length, 1, `${name}: expected one ${lang} alternate`);
+      assert.equal(alternate.attr('href'), href, `${name}: wrong ${lang} alternate`);
+    }
+  }
   assert.ok($('title').text().trim().length > 5, `${name}: title`);
   assert.ok(($('meta[name="description"]').attr('content') || '').length > 20, `${name}: description`);
   assert.equal($('meta[property="og:url"]').attr('content'), canonical, `${name}: OG URL`);
@@ -123,6 +133,11 @@ const sitemapIndex = await readFile(join(root, 'sitemap-index.xml'), 'utf8');
 assert.ok(sitemapIndex.includes(`${home}sitemap-0.xml`));
 const sitemap = load(await readFile(join(root, 'sitemap-0.xml'), 'utf8'), { xmlMode: true });
 const sitemapUrls = new Set(sitemap('url > loc').toArray().map((node) => sitemap(node).text()));
+assert.deepEqual(catalog.entries.find(entry => entry.id === 'tools/pocketfield-notes')?.guides, guides);
+assert.ok(sitemapUrls.has(guides.vi), 'Missing Vietnamese guide in sitemap');
+assert.ok(!sitemapUrls.has(`${home}field/`), 'App shell in sitemap');
+assert.ok(concise.includes(guides.vi) && full.includes(guides.vi), 'Missing Vietnamese guide in discovery files');
+assert.ok(full.includes('Sao lưu JSON'), 'Missing Vietnamese backup instructions');
 for (const entry of catalog.entries) {
   assert.ok(sitemapUrls.has(entry.url), `Missing sitemap entry ${entry.url}`);
   const node = sitemap('url').toArray().find((item) => sitemap(item).find('loc').text() === entry.url);

@@ -5,7 +5,7 @@ const urlFor = (url: string) => /^https?:\/\//.test(url) ? url : absolute(url);
 export function siteSchema() {
   return { '@context': 'https://schema.org', '@graph': [
     { '@type': 'ResearchOrganization', '@id': `${absolute()}#organization`, name: siteName, url: absolute(), sameAs: [repository], description: 'An independent open lab for verifiable research, offline utilities, and open-source security methods.' },
-    { '@type': 'WebSite', '@id': `${absolute()}#website`, name: siteName, url: absolute(), inLanguage: 'en', publisher: { '@id': `${absolute()}#organization` } },
+    { '@type': 'WebSite', '@id': `${absolute()}#website`, name: siteName, url: absolute(), inLanguage: ['en', 'vi'], publisher: { '@id': `${absolute()}#organization` } },
   ] };
 }
 export function entrySchema(entry: Entry) {

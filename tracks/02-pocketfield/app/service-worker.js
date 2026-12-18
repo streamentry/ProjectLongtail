@@ -1,6 +1,6 @@
 /* Increment this version whenever a shell file changes. Scope is only this app directory. */
 const PREFIX = `pocketfield:${new URL(self.registration.scope).pathname}:`;
-const CACHE = `${PREFIX}v2`;
+const CACHE = `${PREFIX}v3`;
 const SHELL = ['./', './index.html', './styles.css', './app.js', './model.mjs', './strings.mjs', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 const absolute = path => new URL(path, self.registration.scope).href;
 const SHELL_URLS = new Set(SHELL.map(absolute));

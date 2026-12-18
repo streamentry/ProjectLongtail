@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['', 'about/', 'methodology/', 'library/', 'dossiers/', 'tools/', 'advisories/', 'dossiers/cmt1a-ascorbic-acid-evidence-audit/', 'dossiers/wolfram-dantrolene-replication-audit/', 'tools/pocketfield-notes/', 'advisories/path-containment-reproduction/'];
+const pages = ['', 'about/', 'methodology/', 'library/', 'dossiers/', 'tools/', 'advisories/', 'dossiers/cmt1a-ascorbic-acid-evidence-audit/', 'dossiers/wolfram-dantrolene-replication-audit/', 'tools/pocketfield-notes/', 'vi/so-tay-thuc-dia/', 'advisories/path-containment-reproduction/'];
 
 for (const path of pages) {
   test(`${path || 'home'} is usable and accessible`, async ({ page }) => {
@@ -39,6 +39,30 @@ test('navigation and machine catalog connect to real content', async ({ page, re
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fieldbook');
 });
 
+test('Vietnamese launch keeps existing notes and respects the next language choice offline', async ({ page, context }) => {
+  await page.goto('field/');
+  await expect(page.locator('#offline-label')).toHaveText('Offline ready', { timeout: 20000 });
+  await page.locator('#entry-title').fill('Đèn pin');
+  await page.locator('#save-entry').click();
+  const before = await page.evaluate(() => JSON.stringify(localStorage));
+
+  await page.goto('tools/pocketfield-notes/');
+  await page.getByRole('link', { name: 'Tiếng Việt', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
+  await page.getByRole('link', { name: 'Mở sổ tay', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sổ tay');
+  await expect(page.getByRole('heading', { name: 'Đèn pin' })).toBeVisible();
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).toBe(before);
+
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('#language')).toHaveValue('vi');
+  await page.locator('#language').selectOption('en');
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fieldbook');
+  await expect(page.getByRole('heading', { name: 'Đèn pin' })).toBeVisible();
+});
+
 test('the site remains readable without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
@@ -46,6 +70,13 @@ test('the site remains readable without JavaScript', async ({ browser, baseURL }
   await expect(page.getByRole('table').first()).toBeVisible();
   await expect(page.getByText('Methodology and limitations', { exact: true }).first()).toBeVisible();
   await expect(page.locator('a[href="https://pubmed.ncbi.nlm.nih.gov/19818690/"]').first()).toBeVisible();
+  await page.goto(new URL('tools/', baseURL).href);
+  await page.getByRole('link', { name: 'Hướng dẫn tiếng Việt' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sổ tay thực địa ngoại tuyến');
+  await page.locator('summary').filter({ hasText: 'khôi phục' }).click();
+  await expect(page.getByText(/Kiểm tra lại dữ liệu/)).toBeVisible();
+  await page.getByRole('link', { name: 'English guide' }).click();
+  await expect(page).toHaveURL(/\/tools\/pocketfield-notes\/$/);
   await context.close();
 });
 

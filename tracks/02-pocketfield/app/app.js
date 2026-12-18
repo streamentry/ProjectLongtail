@@ -301,6 +301,12 @@ $('language').addEventListener('change', () => {
   state.language = $('language').value;
   commit(state.entries);
   renderLanguage();
+  // A language chosen in the app takes precedence over the incoming guide link.
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) {
+    url.searchParams.delete('lang');
+    history.replaceState(history.state, '', url);
+  }
 });
 $('search').addEventListener('input', renderEntries);
 $('filter').addEventListener('change', renderEntries);
@@ -383,6 +389,9 @@ async function setupOffline() {
 }
 
 load();
+// Opening a localized link must never write to, or replace, an existing fieldbook.
+const requestedLanguage = new URLSearchParams(location.search).get('lang');
+if (requestedLanguage === 'vi' || requestedLanguage === 'en') state.language = requestedLanguage;
 setKind('note');
 renderLanguage();
 setupOffline();

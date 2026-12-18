@@ -1,5 +1,6 @@
 import type { Entry } from './content';
 import { absolute, dateISO, tracks, statusLabels } from './site';
+import { fieldGuides } from './pocketfield';
 export function catalogItem(entry: Entry) {
   const data = entry.data;
   const resolve = (url: string) => /^https?:\/\//.test(url) ? url : absolute(url);
@@ -14,6 +15,9 @@ export function catalogItem(entry: Entry) {
     ...(data.review && { review: { ...data.review, reviewedAt: dateISO(data.review.reviewedAt) } }),
     ...(data.reproduction && { reproduction: data.reproduction }),
     ...(entry.collection === 'tools' && { appUrl: resolve(entry.data.appUrl), version: entry.data.version, languages: entry.data.languages, offline: entry.data.offline, softwareLicense: 'MIT' }),
+    ...(entry.collection === 'tools' && entry.id === 'pocketfield-notes' && {
+      guides: { en: absolute(fieldGuides.en), vi: absolute(fieldGuides.vi) },
+    }),
     ...(entry.collection === 'dossiers' && { condition: entry.data.condition, identifiers: entry.data.identifiers, evidenceLevel: entry.data.evidenceLevel }),
     ...(entry.collection === 'advisories' && { affected: entry.data.affected, severity: entry.data.severity, ...(entry.data.cve && { cve: entry.data.cve }), ...(entry.data.patchUrl && { patchUrl: entry.data.patchUrl }) }),
   };
