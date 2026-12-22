@@ -29,7 +29,28 @@ dependency upgrades are interchangeable. It avoids a broader css-select major
 upgrade and npm audit's suggested Astro downgrade. Remove the override when
 SVGO directly declares a compatible patched parser, then rerun the same gates.
 
-The separately used Cheerio development dependency is not changed by this
-override. Production audit results describe the production dependency graph;
-they do not claim that all development tools or future versions are free of
+## Scoped domutils override — added 2026-12-23
+
+SVGO reaches `domutils ^3.2.2` through css-select 6. Five advisories published on
+2026-12-22 cover every version up to 4.0.2 and are fixed in 4.1.0. No 3.x fix
+exists, so the production audit that CI enforces fails on an unchanged `main`.
+The override sets `domutils 4.1.2` **only under SVGO**:
+
+- [GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf) (high)
+- [GHSA-qx47-vpjg-465w](https://github.com/advisories/GHSA-qx47-vpjg-465w)
+- [GHSA-f3vc-4w2g-4762](https://github.com/advisories/GHSA-f3vc-4w2g-4762)
+- [GHSA-5pwf-qwq7-cwxj](https://github.com/advisories/GHSA-5pwf-qwq7-cwxj)
+- [GHSA-pvqx-4ghw-x6gp](https://github.com/advisories/GHSA-pvqx-4ghw-x6gp)
+
+domutils 4 is ESM-only and needs Node 20.19 or later. SVGO passes css-select its
+own tree adapter (`lib/xast.js`). Eight before/after optimizations (two SVGs with class, ID, attribute,
+child, `:not` and `:nth-child` selectors, one nested 200 deep, plus both project
+icons, each under two plugin sets) matched byte for byte. Remove the override
+when SVGO or css-select 6 depends on a patched version.
+
+## Scope of these overrides
+
+The separately used Cheerio development dependency is not changed by either
+override and still uses domutils 3.2.2. Production audit results describe the production
+dependency graph; they do not claim that all development tools or future versions are free of
 vulnerabilities. The deployed site is static and does not run these build tools.
