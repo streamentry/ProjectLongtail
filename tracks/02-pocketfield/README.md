@@ -113,9 +113,10 @@ requests within its scope. It does not cache research pages or user data.
 Precache installation is atomic. The app reports readiness after its worker is
 active. The worker claims open clients and serves its cached shell while offline.
 Cache names include the deployment path; upgrading one deployment does not
-delete a different deployment's cache. Increment the cache version (`v2` in this
+delete a different deployment's cache. Increment the cache version (`v4` in this
 release) in `service-worker.js` whenever a shell file changes, so installed clients receive the new
-shell when their browser checks for an update. Serve `service-worker.js` with
+shell when their browser checks for an update. `tests/shell-version.test.mjs`
+fails whenever a shell file changes, so the bump cannot be forgotten. Serve `service-worker.js` with
 `Cache-Control: no-cache`. Serve other files normally; no custom server is needed.
 
 ## Verify

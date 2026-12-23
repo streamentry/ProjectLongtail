@@ -119,6 +119,26 @@ export function mergeEntries(current, incoming) {
   return [...merged.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
 }
 
+function normalizeDraft(draft) {
+  // A note hides and clears the supply fields, so they cannot make it differ.
+  const kind = draft.kind === 'supply' ? 'supply' : 'note';
+  return {
+    kind,
+    title: String(draft.title ?? '').trim(),
+    body: String(draft.body ?? '').trim(),
+    quantity: kind === 'supply' ? String(draft.quantity ?? '').trim() : '',
+    unit: kind === 'supply' ? String(draft.unit ?? '').trim() : '',
+  };
+}
+
+// True when the composer holds text that saving has not yet stored: either a
+// started new entry, or an edit that changed the entry being edited.
+export function draftDiffers(draft, entry = null) {
+  const current = normalizeDraft(draft);
+  const baseline = normalizeDraft(entry ?? { kind: 'note', title: '', body: '', quantity: '', unit: '' });
+  return Object.keys(current).some(key => current[key] !== baseline[key]);
+}
+
 export function filterEntries(entries, query, kind) {
   const term = query.trim().normalize('NFKC').toLocaleLowerCase();
   return entries.filter(entry => {
