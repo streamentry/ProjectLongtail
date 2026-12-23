@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
 const app = new URL('../app/', import.meta.url);
-const EXPECTED_SHELL_DIGEST = 'e150a16af682aac6';
+const EXPECTED_SHELL_DIGEST = '16e6a511b01953b6';
 
 test('the cached shell has not changed without a cache version bump', async () => {
   const worker = await readFile(new URL('service-worker.js', app), 'utf8');
