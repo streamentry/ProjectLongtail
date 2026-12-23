@@ -1,4 +1,4 @@
-import { MAX_ENTRIES, MAX_IMPORT_BYTES, STORAGE_KEY, makeBackup, parseBackup, mergeEntries, filterEntries, toCSV, nextTimestamp } from './model.mjs';
+import { MAX_ENTRIES, MAX_IMPORT_BYTES, STORAGE_KEY, makeBackup, parseBackup, mergeEntries, filterEntries, toCSV, nextTimestamp, draftDiffers } from './model.mjs';
 import { STRINGS } from './strings.mjs';
 
 const $ = id => document.getElementById(id);
@@ -203,7 +203,7 @@ function renderEntries() {
     edit.setAttribute('aria-label', `${t('edit')}: ${entry.title}`);
     edit.title = t('edit');
     edit.disabled = Boolean(state.blocked);
-    edit.addEventListener('click', () => editEntry(entry));
+    edit.addEventListener('click', () => guardDraft(() => editEntry(entry)));
     const remove = element('button', 'icon-button danger');
     remove.append(icon('trash'));
     remove.type = 'button';
@@ -248,6 +248,21 @@ function resetForm() {
   $('entry-extra').open = false;
   $('form-error').hidden = true;
   setKind('note');
+}
+
+function readDraft() {
+  return {
+    kind: document.querySelector('input[name="kind"]:checked').value,
+    title: $('entry-title').value, body: $('entry-details').value,
+    quantity: $('entry-quantity').value, unit: $('entry-unit').value,
+  };
+}
+
+// Several actions replace or reload the composer. Each must ask first, because
+// text typed but not yet saved has no copy anywhere and no undo.
+function guardDraft(action) {
+  if (!draftDiffers(readDraft(), state.entries.find(entry => entry.id === state.editing) || null)) { action(); return; }
+  confirmAction('discardTitle', 'discardDescription', 'discardConfirm', $('entry-title').value.trim(), action);
 }
 
 function editEntry(entry) {
@@ -332,9 +347,9 @@ $('import-file').addEventListener('change', async () => {
     const uniqueIDs = new Set([...state.entries, ...backup.entries].map(entry => entry.id)).size;
     const conflicts = merged.length - uniqueIDs;
     const counts = `${backup.entries.length} ${t('entries').toLocaleLowerCase()} → ${merged.length} ${t('entries').toLocaleLowerCase()}`;
-    confirmAction('importTitle', 'importHelp', 'importConfirm', `${counts}${conflicts ? ` · ${conflicts} ${t('conflictCopies')}` : ''}`, () => {
+    guardDraft(() => confirmAction('importTitle', 'importHelp', 'importConfirm', `${counts}${conflicts ? ` · ${conflicts} ${t('conflictCopies')}` : ''}`, () => {
       if (commit(merged)) { state.undo = null; resetForm(); renderEntries(); notify(state.persisted ? 'imported' : 'savedMemory'); }
-    });
+    }));
   } catch { notify('importInvalid'); }
 });
 $('confirm-dialog').addEventListener('close', () => {
@@ -357,7 +372,7 @@ $('reset-storage').addEventListener('click', () => confirmAction('resetTitle', '
     resetForm(); renderLanguage();
   } catch { state.persisted = false; showStatus(); }
 }));
-$('reload').addEventListener('click', () => window.location.reload());
+$('reload').addEventListener('click', () => guardDraft(() => window.location.reload()));
 window.addEventListener('storage', event => {
   if ((event.key === STORAGE_KEY || event.key === null) && event.newValue !== state.lastSavedRaw) {
     state.blocked = 'conflict'; showStatus(); renderEntries();

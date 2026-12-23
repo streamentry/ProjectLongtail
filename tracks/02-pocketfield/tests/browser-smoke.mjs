@@ -112,6 +112,36 @@ try {
   await page.getByRole('button', { name: 'Export CSV', exact: true }).click();
   const csv = await readFile(await (await csvDownload).path(), 'utf8');
   assert.ok(csv.includes('"\'=HYPERLINK(""bad"")"'));
+  // Unsaved composer text has no copy anywhere, so every action that replaces
+  // it must ask first and must leave it alone when the answer is no.
+  await page.getByLabel('Title', { exact: true }).fill('Unsaved field note');
+  await page.getByRole('button', { name: 'Edit: North gate updated', exact: true }).click();
+  await expectUI(page.getByText('Discard this unsaved entry?', { exact: true })).toBeVisible();
+  await accessibility(page, 'Discard-draft confirmation');
+  await page.locator('#dialog-cancel').click();
+  await expectUI(page.getByLabel('Title', { exact: true })).toHaveValue('Unsaved field note');
+  await expectUI(page.locator('#form-heading')).toHaveText('New entry');
+  await page.getByRole('button', { name: 'Edit: North gate updated', exact: true }).click();
+  await page.getByRole('button', { name: 'Discard unsaved text', exact: true }).click();
+  await expectUI(page.getByLabel('Title', { exact: true })).toHaveValue('North gate updated');
+  await page.getByLabel('Title', { exact: true }).fill('Edited but not saved');
+  await page.locator('#import-file').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(json) });
+  await expectUI(page.getByText('Discard this unsaved entry?', { exact: true })).toBeVisible();
+  await page.locator('#dialog-cancel').click();
+  await expectUI(page.getByLabel('Title', { exact: true })).toHaveValue('Edited but not saved');
+  await expectUI(page.locator('.entry-card')).toHaveCount(2);
+  await page.locator('#import-file').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(json) });
+  await page.getByRole('button', { name: 'Discard unsaved text', exact: true }).click();
+  await page.getByRole('button', { name: 'Merge entries', exact: true }).click();
+  await expectUI(page.getByText('Backup merged.', { exact: true })).toBeVisible();
+  await expectUI(page.locator('#form-heading')).toHaveText('New entry');
+  await expectUI(page.locator('.entry-card')).toHaveCount(2);
+  // An unchanged composer must not ask: tapping Edit twice stays silent.
+  await page.getByRole('button', { name: 'Edit: North gate updated', exact: true }).click();
+  await page.getByRole('button', { name: 'Edit: North gate updated', exact: true }).click();
+  await expectUI(page.locator('#confirm-dialog')).not.toBeVisible();
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expectUI(page.locator('#form-heading')).toHaveText('New entry');
   await page.getByRole('button', { name: 'Delete: North gate updated', exact: true }).click();
   await accessibility(page, 'Delete confirmation');
   await page.getByRole('button', { name: 'Cancel', exact: true }).click();
@@ -158,13 +188,19 @@ try {
   await expectUI.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await expectUI(page.getByRole('button', { name: 'Lưu', exact: true })).toBeVisible();
   await context.setOffline(false);
+  await page.getByLabel('Tiêu đề', { exact: true }).fill('Bản nháp chưa lưu');
   const second = await context.newPage();
   await second.goto(url);
   await second.getByLabel('Tiêu đề', { exact: true }).fill('Second tab entry');
   await second.getByRole('button', { name: 'Lưu', exact: true }).click();
   await page.getByText(/Sổ tay đã thay đổi ở thẻ khác/).waitFor();
   await expectUI(page.locator('#save-entry')).toBeDisabled();
-  await page.reload();
+  await page.getByRole('button', { name: 'Tải lại dữ liệu mới nhất', exact: true }).click();
+  await expectUI(page.getByText('Bỏ mục chưa lưu này?', { exact: true })).toBeVisible();
+  await page.locator('#dialog-cancel').click();
+  await expectUI(page.getByLabel('Tiêu đề', { exact: true })).toHaveValue('Bản nháp chưa lưu');
+  await page.getByRole('button', { name: 'Tải lại dữ liệu mới nhất', exact: true }).click();
+  await page.getByRole('button', { name: 'Bỏ nội dung chưa lưu', exact: true }).click();
   await page.getByRole('heading', { name: 'Second tab entry' }).waitFor();
   assert.deepEqual(errors, []);
   await context.close();
@@ -191,7 +227,7 @@ try {
   await quotaPage.getByRole('heading', { name: 'Memory-only note' }).waitFor();
   assert.equal(await quotaPage.evaluate(() => localStorage.getItem('longtail.pocketfield.v1')), null);
   await quota.close();
-  console.log('PocketField browser smoke passed: nested base, compact controls, keyboard help and backups, CRUD, edit, search/filter, JSON merge, CSV safety, Vietnamese, persistence, offline reload/write, 375/320px layout, WCAG axe checks, multi-tab, corrupt data, quota fallback.');
+  console.log('PocketField browser smoke passed: nested base, compact controls, keyboard help and backups, CRUD, edit, search/filter, JSON merge, CSV safety, Vietnamese, persistence, offline reload/write, 375/320px layout, WCAG axe checks, unsaved-draft guards (edit, import, reload) in both languages, multi-tab, corrupt data, quota fallback.');
 } finally {
   clearTimeout(budget);
   if (browser) await browser.close();

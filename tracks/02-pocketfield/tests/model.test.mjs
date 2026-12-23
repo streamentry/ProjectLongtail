@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeBackup, parseBackup, validateEntry, validateBackup, mergeEntries, filterEntries, csvCell, toCSV, MAX_IMPORT_BYTES, nextTimestamp } from '../app/model.mjs';
+import { makeBackup, parseBackup, validateEntry, validateBackup, mergeEntries, filterEntries, csvCell, toCSV, MAX_IMPORT_BYTES, nextTimestamp, draftDiffers } from '../app/model.mjs';
 import { STRINGS } from '../app/strings.mjs';
 
 const time = '2026-12-12T08:00:00.000Z';
@@ -110,4 +110,28 @@ test('malformed JSON, missing settings and malformed exportedAt are rejected', (
   assert.throws(() => parseBackup('{'));
   assert.throws(() => validateBackup({ ...makeBackup([], 'en', time), settings: null }));
   assert.throws(() => validateBackup({ ...makeBackup([], 'en', time), exportedAt: 'yesterday' }));
+});
+
+test('an untouched composer holds no draft', () => {
+  assert.equal(draftDiffers({ kind: 'note', title: '', body: '', quantity: '', unit: '' }), false);
+  assert.equal(draftDiffers({ kind: 'note', title: '   ', body: '\n', quantity: '', unit: '' }), false);
+  const supply = entry({ kind: 'supply', quantity: 12, unit: 'chai', done: true });
+  assert.equal(draftDiffers({ kind: 'supply', title: supply.title, body: supply.body, quantity: '12', unit: 'chai' }, supply), false);
+});
+
+test('a started or changed composer holds a draft', () => {
+  assert.equal(draftDiffers({ kind: 'note', title: 'Cổng bắc', body: '', quantity: '', unit: '' }), true);
+  assert.equal(draftDiffers({ kind: 'note', title: '', body: 'half a thought', quantity: '', unit: '' }), true);
+  assert.equal(draftDiffers({ kind: 'supply', title: '', body: '', quantity: '', unit: '' }), true);
+  const original = entry({ kind: 'supply', quantity: 12, unit: 'chai' });
+  const draft = { kind: 'supply', title: original.title, body: original.body, quantity: '12', unit: 'chai' };
+  assert.equal(draftDiffers({ ...draft, quantity: '13' }, original), true);
+  assert.equal(draftDiffers({ ...draft, unit: 'bộ' }, original), true);
+  assert.equal(draftDiffers({ ...draft, title: `${original.title} x` }, original), true);
+  assert.equal(draftDiffers({ ...draft, kind: 'note' }, original), true);
+});
+
+test('switching a supply entry to a note ignores the hidden supply fields', () => {
+  const note = entry({ kind: 'note', quantity: 0, unit: '' });
+  assert.equal(draftDiffers({ kind: 'note', title: note.title, body: note.body, quantity: '99', unit: 'bottles' }, note), false);
 });
