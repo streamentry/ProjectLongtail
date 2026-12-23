@@ -18,3 +18,7 @@ Build independently verifiable, open public-good solutions for neglected bottlen
 - Python track tests: `python3 -m unittest discover -s tests/python -v`
 - PocketField model tests: `node --test tracks/02-pocketfield/tests/*.test.mjs`
 - Full web + accessibility + build suite (Node `>=22.23.4`): `npm run verify` (`check`, `test:unit`, `build`, `validate`, `test:web`).
+
+## Search and AI visibility
+
+Follow [the SEO and GEO rules](docs/SEO-GEO.md) when changing public pages. Visibility never justifies a stronger claim, an early publication or a weaker check.
