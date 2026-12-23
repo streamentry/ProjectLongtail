@@ -210,7 +210,7 @@ function renderEntries() {
     remove.setAttribute('aria-label', `${t('remove')}: ${entry.title}`);
     remove.title = t('remove');
     remove.disabled = Boolean(state.blocked);
-    remove.addEventListener('click', () => confirmAction('deleteTitle', 'deleteDescription', 'deleteConfirm', entry.title, () => {
+    const askDelete = () => confirmAction('deleteTitle', 'deleteDescription', 'deleteConfirm', entry.title, () => {
       if (commit(state.entries.filter(current => current.id !== entry.id))) {
         state.undo = entry;
         if (state.editing === entry.id) resetForm();
@@ -218,7 +218,9 @@ function renderEntries() {
         notify('deleted', true);
         $('undo').focus();
       }
-    }));
+    });
+    // Undo restores the saved entry, not changes still in the composer.
+    remove.addEventListener('click', () => { if (state.editing === entry.id) guardDraft(askDelete); else askDelete(); });
     actions.append(edit, remove); bottom.append(actions); card.append(bottom); $('entry-list').append(card);
   }
 }

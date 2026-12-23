@@ -140,6 +140,40 @@ try {
   await page.getByRole('button', { name: 'Edit: North gate updated', exact: true }).click();
   await page.getByRole('button', { name: 'Edit: North gate updated', exact: true }).click();
   await expectUI(page.locator('#confirm-dialog')).not.toBeVisible();
+  // Deleting the entry being edited clears the composer, and undo restores only
+  // the saved version, so changed text needs its own question first.
+  const removeEdited = page.getByRole('button', { name: 'Delete: North gate updated', exact: true });
+  await page.getByLabel('Title', { exact: true }).fill('Changed but not saved');
+  await removeEdited.click();
+  await expectUI(page.locator('#dialog-title')).toHaveText('Discard this unsaved entry?');
+  await page.locator('#dialog-cancel').click();
+  await expectUI(page.getByLabel('Title', { exact: true })).toHaveValue('Changed but not saved');
+  await removeEdited.click();
+  await page.getByRole('button', { name: 'Discard unsaved text', exact: true }).click();
+  await expectUI(page.locator('#dialog-title')).toHaveText('Delete this entry?');
+  await page.locator('#dialog-cancel').click();
+  await expectUI(page.getByLabel('Title', { exact: true })).toHaveValue('Changed but not saved');
+  await expectUI(page.locator('.entry-card')).toHaveCount(2);
+  // Deleting a different entry leaves the composer alone, so it must not ask.
+  await page.getByRole('button', { name: 'Delete: =HYPERLINK("bad")', exact: true }).click();
+  await expectUI(page.locator('#dialog-title')).toHaveText('Delete this entry?');
+  await page.getByRole('button', { name: 'Delete entry', exact: true }).click();
+  await expectUI(page.locator('.entry-card')).toHaveCount(1);
+  await expectUI(page.getByLabel('Title', { exact: true })).toHaveValue('Changed but not saved');
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expectUI(page.locator('.entry-card')).toHaveCount(2);
+  await removeEdited.click();
+  await page.getByRole('button', { name: 'Discard unsaved text', exact: true }).click();
+  await page.getByRole('button', { name: 'Delete entry', exact: true }).click();
+  await expectUI(page.locator('.entry-card')).toHaveCount(1);
+  await expectUI(page.locator('#form-heading')).toHaveText('New entry');
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expectUI(page.getByRole('heading', { name: 'North gate updated', exact: true })).toBeVisible();
+  // An unchanged edit goes straight to the ordinary delete question.
+  await page.getByRole('button', { name: 'Edit: North gate updated', exact: true }).click();
+  await removeEdited.click();
+  await expectUI(page.locator('#dialog-title')).toHaveText('Delete this entry?');
+  await page.locator('#dialog-cancel').click();
   await page.getByRole('button', { name: 'Cancel', exact: true }).click();
   await expectUI(page.locator('#form-heading')).toHaveText('New entry');
   await page.getByRole('button', { name: 'Delete: North gate updated', exact: true }).click();
@@ -227,7 +261,7 @@ try {
   await quotaPage.getByRole('heading', { name: 'Memory-only note' }).waitFor();
   assert.equal(await quotaPage.evaluate(() => localStorage.getItem('longtail.pocketfield.v1')), null);
   await quota.close();
-  console.log('PocketField browser smoke passed: nested base, compact controls, keyboard help and backups, CRUD, edit, search/filter, JSON merge, CSV safety, Vietnamese, persistence, offline reload/write, 375/320px layout, WCAG axe checks, unsaved-draft guards (edit, import, reload) in both languages, multi-tab, corrupt data, quota fallback.');
+  console.log('PocketField browser smoke passed: nested base, compact controls, keyboard help and backups, CRUD, edit, search/filter, JSON merge, CSV safety, Vietnamese, persistence, offline reload/write, 375/320px layout, WCAG axe checks, unsaved-draft guards (edit, import, delete, reload), multi-tab, corrupt data, quota fallback.');
 } finally {
   clearTimeout(budget);
   if (browser) await browser.close();
