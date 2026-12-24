@@ -15,6 +15,7 @@ reproduction:
   expected: "The unsafe fixture accepts out-of-root paths; the fixed fixture rejects them while accepting legitimate paths."
 tags: [path traversal, Python, reproducibility, defensive security]
 affected: Project Longtail synthetic path-containment fixture only
+subject: owned-fixture
 severity: informational
 citations:
   - id: source

@@ -21,7 +21,7 @@ test('all publication types accept a complete, honest record', () => {
   assert.equal(value.draft, false);
   assert.equal(value.updated.toISOString(), '2026-12-12T00:00:00.000Z');
   assert.ok(toolSchema.safeParse({ ...common, version: '0.1.0', languages: ['en', 'vi'], offline: true }).success);
-  assert.ok(advisorySchema.safeParse({ ...common, affected: 'Synthetic fixture', severity: 'informational' }).success);
+  assert.ok(advisorySchema.safeParse({ ...common, affected: 'Synthetic fixture', severity: 'informational', subject: 'owned-fixture' }).success);
 });
 
 test('impossible dates and reversed publication chronology fail', () => {
@@ -45,7 +45,7 @@ test('externally reviewed status requires a dated, linked review artifact', () =
 });
 
 test('reproduced status requires an actual reproduction specification', () => {
-  const record = { ...common, affected: 'Synthetic fixture', severity: 'informational', status: 'reproduced' };
+  const record = { ...common, affected: 'Synthetic fixture', severity: 'informational', subject: 'owned-fixture', status: 'reproduced' };
   assert.equal(advisorySchema.safeParse(record).success, false);
   assert.ok(advisorySchema.safeParse({ ...record, reproduction: { command: 'python3 reproduce.py', expected: 'Unsafe input is rejected by the fixed code.' } }).success);
 });
@@ -62,7 +62,40 @@ test('dangerous schemes and ambiguous local paths fail the publishing boundary',
 test('unknown fields, fabricated CVE shapes, and invalid checksums fail', () => {
   assert.equal(dossierSchema.safeParse({ ...dossier, externalReviewPassed: true }).success, false);
   assert.equal(dossierSchema.safeParse({ ...dossier, datasets: [{ ...dataset, sha256: 'not-a-hash' }] }).success, false);
-  assert.equal(advisorySchema.safeParse({ ...common, affected: 'Fixture', severity: 'informational', cve: 'CVE-2026-XXXX' }).success, false);
+  assert.equal(advisorySchema.safeParse({ ...common, affected: 'Fixture', severity: 'informational', subject: 'owned-fixture', cve: 'CVE-2026-XXXX' }).success, false);
+});
+
+test('an advisory about another project needs a merged patch and a coordinated-disclosure record', () => {
+  const advisory = { ...common, affected: 'Example package 1.2.3', severity: 'low' };
+  const disclosure = { coordinatedOn: '2026-12-10', recordUrl: 'https://example.org/security/advisories/1' };
+  const complete = { ...advisory, subject: 'third-party', patchUrl: 'https://example.org/pull/1', disclosure };
+  assert.ok(advisorySchema.safeParse(complete).success);
+  // No default: forgetting to say whose code is affected must not publish.
+  assert.equal(advisorySchema.safeParse(advisory).success, false);
+  assert.equal(advisorySchema.safeParse({ ...advisory, subject: 'unknown' }).success, false);
+  assert.equal(advisorySchema.safeParse({ ...advisory, subject: 'third-party' }).success, false);
+  assert.equal(advisorySchema.safeParse({ ...complete, patchUrl: undefined }).success, false);
+  assert.equal(advisorySchema.safeParse({ ...complete, disclosure: undefined }).success, false);
+  // A draft is still public Git history, so draft: true is no exemption.
+  assert.equal(advisorySchema.safeParse({ ...advisory, subject: 'third-party', draft: true }).success, false);
+  assert.ok(advisorySchema.safeParse({ ...complete, draft: true }).success);
+  // Disclosure cannot be dated after the page that relies on it.
+  assert.equal(advisorySchema.safeParse({ ...complete, disclosure: { ...disclosure, coordinatedOn: '2026-12-13' } }).success, false);
+  assert.equal(advisorySchema.safeParse({ ...complete, disclosure: { ...disclosure, recordUrl: 'javascript:alert(1)' } }).success, false);
+  assert.equal(advisorySchema.safeParse({ ...complete, disclosure: { ...disclosure, approved: true } }).success, false);
+  const message = advisorySchema.safeParse({ ...advisory, subject: 'third-party' }).error.issues.map((issue) => issue.message).join(' ');
+  assert.match(message, /coordinated disclosure/i);
+});
+
+test('the published advisories declare whose code they describe', async () => {
+  const { readdir, readFile } = await import('node:fs/promises');
+  const directory = new URL('../../apps/web/src/content/advisories/', import.meta.url);
+  const names = (await readdir(directory)).filter((name) => /\.mdx?$/.test(name));
+  assert.ok(names.length > 0);
+  for (const name of names) {
+    const text = await readFile(new URL(name, directory), 'utf8');
+    assert.match(text.split(/^---$/m)[1], /^subject: (owned-fixture|third-party)$/m, name);
+  }
 });
 
 test('LLM compilation strips MDX executable syntax while preserving ordinary content', () => {
