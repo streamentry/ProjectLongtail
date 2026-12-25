@@ -35,6 +35,8 @@ Every record needs dates, authors, three summary sentences, an evidence status, 
 
 `updated` cannot precede `published`. Citation identifiers must be unique within a record. `reproduced` requires `reproduction.command` and `reproduction.expected`. `externally-reviewed` requires `review.reviewer`, `review.reviewedAt`, `review.artifactUrl`, and `review.scope`; the review must not be later than the record's update date. A review record documents a particular review, not universal validation.
 
+An advisory must say whose code it describes: `subject: owned-fixture` or `subject: third-party`. There is no default. A third-party advisory also needs `patchUrl` and `disclosure.coordinatedOn` with `disclosure.recordUrl`, dated on or before `published`, and `draft: true` does not exempt it, because a committed draft is already public. The build checks that these are present and dated; it cannot check that the maintainers agreed, so a person must read the linked record. See `SECURITY.md`.
+
 Set `draft: true` to exclude an entry from its route, indexes, sitemap, OG cards, and machine-readable outputs. Drafts still must satisfy the schema so invalid metadata does not sit undetected.
 
 Avoid inventing identifiers, results, review records, affected upstream versions, or adoption figures. Keep clinical hypotheses distinct from care recommendations and synthetic security fixtures distinct from real vulnerabilities. Update the modification date when the substance of a record changes.

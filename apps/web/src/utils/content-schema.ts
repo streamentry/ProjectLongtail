@@ -38,4 +38,13 @@ const checks = <T extends { published: Date; updated: Date; citations: { id: str
 const validationMessage = 'Dates must be ordered, citation IDs unique, and verification status supported by review or reproduction metadata';
 export const dossierSchema = z.object({ ...common, condition: z.string().min(2), identifiers: z.array(z.string()).default([]), evidenceLevel: z.string().min(10) }).strict().refine(checks, validationMessage);
 export const toolSchema = z.object({ ...common, appUrl: link.default('/field/'), version: z.string().min(1), languages: z.array(z.string()).min(1), offline: z.boolean() }).strict().refine(checks, validationMessage);
-export const advisorySchema = z.object({ ...common, affected: z.string().min(3), severity: z.enum(['informational', 'low', 'medium', 'high', 'critical']), cve: z.string().regex(/^CVE-\d{4}-\d{4,}$/).optional(), patchUrl: httpUrl.optional() }).strict().refine(checks, validationMessage);
+// AGENTS.md, Track 03: nothing about another project's code enters public Git before
+// its maintainers have patched and authorized disclosure. `subject` has no default, so
+// an advisory that does not say whose code it describes fails instead of publishing.
+// `draft: true` is no exemption: a committed draft is already public history.
+// This confirms that a patch and a disclosure record are linked and dated. It cannot
+// confirm that the maintainers agreed; a person must read the linked record.
+const disclosure = z.object({ coordinatedOn: date, recordUrl: httpUrl }).strict();
+const disclosureMessage = 'An advisory about a third-party project needs patchUrl and a disclosure record (coordinatedOn, recordUrl) dated on or before publication: coordinated disclosure comes first';
+const coordinated = (data: { subject: string; published: Date; patchUrl?: string; disclosure?: { coordinatedOn: Date } }) => data.subject !== 'third-party' || Boolean(data.patchUrl && data.disclosure && data.disclosure.coordinatedOn <= data.published);
+export const advisorySchema = z.object({ ...common, affected: z.string().min(3), subject: z.enum(['owned-fixture', 'third-party']), severity: z.enum(['informational', 'low', 'medium', 'high', 'critical']), cve: z.string().regex(/^CVE-\d{4}-\d{4,}$/).optional(), patchUrl: httpUrl.optional(), disclosure: disclosure.optional() }).strict().refine(checks, validationMessage).refine(coordinated, disclosureMessage);
