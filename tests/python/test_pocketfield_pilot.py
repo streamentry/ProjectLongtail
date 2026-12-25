@@ -7,6 +7,7 @@ event, and no fixture or passing code test may be reported as mission impact.
 
 import copy
 import csv
+from datetime import date, timedelta
 import json
 from pathlib import Path
 import subprocess
@@ -228,6 +229,25 @@ class PilotEvaluatorTests(unittest.TestCase):
         self.assertEqual(result["returns"]["late_reports"], 1)
         self.assertEqual(result["returns"]["self_reported_repeat_users"], 2)
         self.assertEqual(result["decision"], "incomplete_followup")
+
+    def test_evaluation_date_after_today_cannot_admit_future_records(self):
+        # Two days ahead, so the test holds even if midnight passes while it runs.
+        future = date.today() + timedelta(days=2)
+        data = fabricated_fixture()
+        for row in data["cohort"]:
+            row["started_on"] = (future - timedelta(days=7)).isoformat()
+        for row in data["returns"]:
+            row["checked_on"] = future.isoformat()
+        code, result, _ = self.run_evaluator(data, as_of=future.isoformat(), require_ready=True)
+        self.assertEqual(code, 2)
+        self.assertEqual(result["decision"], "invalid_input")
+        self.assertIn("evaluation date", result["error"])
+
+    def test_evaluation_on_the_current_day_is_accepted(self):
+        for as_of in (date.today() - timedelta(days=1), date.today()):
+            with self.subTest(as_of=as_of):
+                self.assertEqual(self.run_evaluator(as_of=as_of.isoformat(), require_ready=True)[1]["as_of"],
+                                 as_of.isoformat())
 
     def test_private_contents_and_unexpected_columns_are_not_echoed(self):
         data = fabricated_fixture()
