@@ -235,6 +235,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         as_of = calendar_date(args.as_of, "evaluation date")
+        # Records are only compared with this date, so a future one would admit events that have not happened.
+        require(as_of <= date.today(), "evaluation date: cannot be after today on this computer")
         result = evaluate(read_rows(args.cohort, "cohort"), read_rows(args.observations, "observations"),
                           read_rows(args.returns, "returns"), as_of)
     except InvalidInput as error:

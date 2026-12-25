@@ -36,8 +36,9 @@ python3 tracks/02-pocketfield/pilot/evaluate.py \
   --as-of YYYY-MM-DD
 ```
 
-Replace `YYYY-MM-DD` with the actual evaluation date. Redirect stdout to a JSON
-file in the ignored private directory if needed. Add `--require-ready` to return
+Replace `YYYY-MM-DD` with the actual evaluation date; a date after today on this
+computer is rejected. Redirect stdout to a JSON file in the ignored private
+directory if needed. Add `--require-ready` to return
 exit code 1 until the larger-pilot gate passes. Invalid data returns 2. A valid
 but empty pack returns `no_observations`, never a passing impact result.
 
