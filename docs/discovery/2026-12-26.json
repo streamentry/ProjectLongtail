@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-26",
+  "time_local": "10:18 (run start, approximate)",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "protocol_commit": "3cad27088ced6170ed3b68f64d3647b2f7d50357",
+  "site_commit": "c35ff1bf591b7546207a0ad4cd98d182d0abbcc2",
+  "site_deployment": "https://github.com/streamentry/ProjectLongtail/actions/runs/51886154592",
+  "service": "ChatGPT web search",
+  "mode": "system1_search_query",
+  "response_length": "medium",
+  "geography": null,
+  "metric": "retrieval_only",
+  "notes": "Each of the six registered questions was submitted separately, unchanged, without filters, with medium response length. The first three distinct returned URLs are retained in tool order using the registered host/path matching rule (remove queries, fragments and trailing slash). F2 returned several Google Play store URLs sharing the same host/path after normalization; only the first was retained before continuing to the next distinct paths. All six observations are complete. The Vietnamese guide is now published, but neither guide nor the direct app appeared in the first three distinct results for F2 or F3. Latest successful main Pages run completed at 2026-12-26T02:50:44Z, before this observation. Underlying search engine and geography unavailable. No organic ranks, independent AI answer citations or field use were measured.",
+  "baseline_comparison": {
+    "baseline": "2026-12-18.json",
+    "baseline_queries_with_project_url": 0,
+    "current_queries_with_project_url": 0,
+    "total_queries": 6,
+    "material_change": false
+  },
+  "observations": [
+    {
+      "id": "W1",
+      "returned_urls": [
+        "https://content.jci.org/articles/view/145188",
+        "https://insight.jci.org/articles/view/145188",
+        "https://diabetesjournals.org/diabetes/article/68/Supplement_1/85-LB/58021/85-LB-A-Phase-1b-2-Clinical-Trial-of-Dantrolene"
+      ],
+      "target_position": null,
+      "other_project_urls": []
+    },
+    {
+      "id": "W2",
+      "returned_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/26884473/",
+        "https://peptidebenchmark.com/peptides/c-peptide/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10226358/"
+      ],
+      "target_position": null,
+      "other_project_urls": []
+    },
+    {
+      "id": "C1",
+      "returned_urls": [
+        "https://www.cochrane.org/evidence/CD011952_vitamin-c-charcot-marie-tooth-cmt-disease-hereditary-motor-and-sensory-neuropathy",
+        "https://pubmed.ncbi.nlm.nih.gov/19818690/",
+        "https://pubmed.ncbi.nlm.nih.gov/19427269/"
+      ],
+      "target_position": null,
+      "other_project_urls": []
+    },
+    {
+      "id": "F1",
+      "returned_urls": [
+        "https://fieldapp.org/",
+        "https://www.wares.gg/apps/field-survey",
+        "https://apps.apple.com/in/app/daelyn/id6846042701"
+      ],
+      "target_position": null,
+      "other_project_urls": []
+    },
+    {
+      "id": "F2",
+      "returned_urls": [
+        "https://play.google.com/store/apps/details?id=vn.gfd.fieldcapture",
+        "https://gogis.io/vi/",
+        "https://gogis.io/vi/faq.html"
+      ],
+      "target_position": null,
+      "other_project_urls": [],
+      "english_guide_position": null,
+      "vietnamese_guide_status": "published",
+      "vietnamese_guide_position": null
+    },
+    {
+      "id": "F3",
+      "returned_urls": [
+        "https://packviet.vn/ben-vung-va-tuan-thu/ho-so-tuan-thu",
+        "https://atquangphu.vn/kien-thuc/so-theo-doi-thiet-bi-nghiem-ngat",
+        "https://docs.cluvixsolutions.com/docs/inventory/so-vat-tu-kiem-soat"
+      ],
+      "target_position": null,
+      "other_project_urls": [],
+      "english_guide_position": null,
+      "vietnamese_guide_status": "published",
+      "vietnamese_guide_position": null
+    }
+  ]
+}
