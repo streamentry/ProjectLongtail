@@ -12,7 +12,7 @@ const common = {
   citations: [{ id: 'primary', title: 'Primary record', url: 'https://example.org/paper', accessed: '2026-12-12' }],
   limitations: ['This example is a software test and not research evidence.'],
 };
-const dossier = { ...common, condition: 'Research methods', evidenceLevel: 'Software methodology only' };
+const dossier = { ...common, description: 'Research evidence, not medical advice: a complete description of the record.', condition: 'Research methods', evidenceLevel: 'Software methodology only' };
 const dataset = { name: 'Example data', description: 'A small source dataset.', url: '/data/example.json', format: 'JSON' };
 
 test('all publication types accept a complete, honest record', () => {
@@ -22,6 +22,15 @@ test('all publication types accept a complete, honest record', () => {
   assert.equal(value.updated.toISOString(), '2026-12-12T00:00:00.000Z');
   assert.ok(toolSchema.safeParse({ ...common, version: '0.1.0', languages: ['en', 'vi'], offline: true }).success);
   assert.ok(advisorySchema.safeParse({ ...common, affected: 'Synthetic fixture', severity: 'informational', subject: 'owned-fixture' }).success);
+});
+
+test('a dossier description must say it is not medical advice, even in a draft', () => {
+  for (const draft of [false, true]) {
+    const result = dossierSchema.safeParse({ ...dossier, description: common.description, draft });
+    assert.equal(result.success, false);
+    assert.match(result.error.issues[0].message, /not medical advice/);
+  }
+  assert.ok(toolSchema.safeParse({ ...common, version: '0.1.0', languages: ['en'], offline: true }).success);
 });
 
 test('impossible dates and reversed publication chronology fail', () => {

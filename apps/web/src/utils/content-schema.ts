@@ -36,7 +36,10 @@ const common = {
 };
 const checks = <T extends { published: Date; updated: Date; citations: { id: string }[]; status: string; review?: { reviewedAt: Date }; reproduction?: unknown }>(data: T) => data.updated >= data.published && new Set(data.citations.map((citation) => citation.id)).size === data.citations.length && (data.status !== 'externally-reviewed' || Boolean(data.review && data.review.reviewedAt <= data.updated)) && (data.status !== 'reproduced' || Boolean(data.reproduction));
 const validationMessage = 'Dates must be ordered, citation IDs unique, and verification status supported by review or reproduction metadata';
-export const dossierSchema = z.object({ ...common, condition: z.string().min(2), identifiers: z.array(z.string()).default([]), evidenceLevel: z.string().min(10) }).strict().refine(checks, validationMessage);
+// docs/SEO-GEO.md: search results and shared links show a dossier's description on its
+// own, so the boundary must be in that text and not only in the page body.
+const dossierDescription = common.description.regex(/\bnot medical advice\b/i, 'A dossier description must say it is not medical advice');
+export const dossierSchema = z.object({ ...common, description: dossierDescription, condition: z.string().min(2), identifiers: z.array(z.string()).default([]), evidenceLevel: z.string().min(10) }).strict().refine(checks, validationMessage);
 export const toolSchema = z.object({ ...common, appUrl: link.default('/field/'), version: z.string().min(1), languages: z.array(z.string()).min(1), offline: z.boolean() }).strict().refine(checks, validationMessage);
 // AGENTS.md, Track 03: nothing about another project's code enters public Git before
 // its maintainers have patched and authorized disclosure. `subject` has no default, so

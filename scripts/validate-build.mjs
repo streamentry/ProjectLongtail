@@ -4,6 +4,7 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { createHash } from 'node:crypto';
+import { pageMetadataProblems } from './page-metadata.mjs';
 
 const root = fileURLToPath(new URL('../apps/web/dist/', import.meta.url));
 const origin = new URL(process.env.SITE_URL || 'https://streamentry.github.io').origin;
@@ -11,6 +12,7 @@ const base = `/${(process.env.BASE_PATH ?? '/ProjectLongtail').replace(/^\/+|\/+
 const home = `${origin}${base}/`;
 const guides = { en: `${home}tools/pocketfield-notes/`, vi: `${home}vi/so-tay-thuc-dia/` };
 const checked = [];
+const pageMetadata = [];
 
 async function filesIn(dir) {
   const result = [];
@@ -98,6 +100,10 @@ for (const file of files.filter((f) => f.endsWith('.html') && !relative(root, f)
   assert.equal(png.readUInt32BE(16), 1200, `${name}: OG width`);
   assert.equal(png.readUInt32BE(20), 630, `${name}: OG height`);
   checked.push({ page: name, htmlAndCssBytes: total });
+  pageMetadata.push({
+    name, canonical, title: $('title').text(), description: $('meta[name="description"]').attr('content'),
+    noindex: /noindex/.test($('meta[name="robots"]').attr('content') || ''),
+  });
 }
 
 const catalog = JSON.parse(await readFile(join(root, 'api/index.json'), 'utf8'));
@@ -133,6 +139,7 @@ const sitemapIndex = await readFile(join(root, 'sitemap-index.xml'), 'utf8');
 assert.ok(sitemapIndex.includes(`${home}sitemap-0.xml`));
 const sitemap = load(await readFile(join(root, 'sitemap-0.xml'), 'utf8'), { xmlMode: true });
 const sitemapUrls = new Set(sitemap('url > loc').toArray().map((node) => sitemap(node).text()));
+assert.deepEqual(pageMetadataProblems(pageMetadata, sitemapUrls), [], 'Page metadata breaks docs/SEO-GEO.md');
 assert.deepEqual(catalog.entries.find(entry => entry.id === 'tools/pocketfield-notes')?.guides, guides);
 assert.ok(sitemapUrls.has(guides.vi), 'Missing Vietnamese guide in sitemap');
 assert.ok(!sitemapUrls.has(`${home}field/`), 'App shell in sitemap');
@@ -151,4 +158,4 @@ const manifest = JSON.parse(await readFile(join(root, 'field/manifest.webmanifes
 assert.ok(!manifest.start_url.startsWith('/'), 'PWA start_url must remain relative');
 assert.ok(!manifest.scope.startsWith('/'), 'PWA scope must remain relative');
 console.table(checked);
-console.log(`Validated ${checked.length} pages and ${catalog.entries.length} catalog entries: links, fragments, JSON-LD, dates, PNGs, sitemaps, crawler files, base paths, and size budgets.`);
+console.log(`Validated ${checked.length} pages and ${catalog.entries.length} catalog entries: links, fragments, JSON-LD, dates, PNGs, sitemaps, crawler files, base paths, size budgets, and unique page metadata.`);

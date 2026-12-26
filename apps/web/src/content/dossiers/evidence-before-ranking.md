@@ -1,8 +1,8 @@
 ---
 title: "Evidence before ranking"
-description: "The Offlabel workflow: retrieve bibliographic metadata, preserve provenance, record opposing findings, and build an inspectable research queue."
+description: "A research method, not medical advice. The Offlabel workflow: retrieve bibliographic metadata, preserve provenance, record opposing findings, and build an inspectable research queue."
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-26"
 authors:
   - name: Project Longtail
 summary:
