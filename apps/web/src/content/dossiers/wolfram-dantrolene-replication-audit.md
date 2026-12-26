@@ -1,8 +1,8 @@
 ---
 title: "Dantrolene in Wolfram syndrome: a replication and futility question"
-description: "An FDA-traceable audit of an existing Wolfram repurposing hypothesis, preserving null human results, reporting gaps, and a falsifiable next question."
+description: "Research evidence, not medical advice: an FDA-traceable audit of an existing Wolfram repurposing hypothesis, preserving null human results, reporting gaps, and a falsifiable next question."
 published: "2026-12-12"
-updated: "2026-12-18"
+updated: "2026-12-26"
 authors:
   - name: Project Longtail
     url: https://github.com/streamentry/ProjectLongtail

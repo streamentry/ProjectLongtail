@@ -1,8 +1,8 @@
 ---
 title: "CMT1A: when a promising mechanism meets negative trials"
-description: "A traceable audit of two ascorbic-acid trials in CMT1A, preserving negative evidence and the limits of an automated research queue."
+description: "Research evidence, not medical advice: a traceable audit of two ascorbic-acid trials in CMT1A, preserving negative evidence and the limits of an automated research queue."
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-26"
 authors:
   - name: Project Longtail
     url: https://github.com/streamentry/ProjectLongtail
